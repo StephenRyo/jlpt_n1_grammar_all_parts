@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLPT N1 语法真题汇总 · 全册合并版</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f9f7f2; --bg2:#f0ede5; --ink:#1c1008; --muted:#7a6a52;
+  --border:rgba(28,16,8,.1); --gold:#b8860b; --red:#c0392b; --green:#2e7d32; --blue:#1565c0;
+  --dep:#6d28d9; --cond:#b91c1c; --add:#c2410c; --time:#15803d;
+  --deg:#a16207; --persp:#1d4ed8; --form:#374151; --neg:#be123c; --conc:#065f46;
+  --tri:#0e7490;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:14px}
+
+/* ── top ── */
+.topbar{background:var(--ink);color:#f5f1eb;padding:.8rem 1.5rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.topbar h1{font-family:'Shippori Mincho',serif;font-size:1.1rem;letter-spacing:.05em;flex-shrink:0}
+.search-wrap{flex:1;max-width:420px;position:relative;display:flex;align-items:center}
+.search-input{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#f5f1eb;padding:.38rem .8rem .38rem 2rem;border-radius:20px;font-size:.8rem;outline:none;transition:.2s}
+.search-input::placeholder{color:rgba(245,241,235,.45)}
+.search-input:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5)}
+.search-icon{position:absolute;left:.6rem;font-size:.85rem;opacity:.5;pointer-events:none}
+.search-clear{position:absolute;right:.6rem;background:none;border:none;color:rgba(245,241,235,.6);cursor:pointer;font-size:.85rem;display:none;padding:0;line-height:1}
+.search-clear.vis{display:block}
+#searchHint{font-size:.7rem;color:rgba(245,241,235,.5);white-space:nowrap;flex-shrink:0}
+
+/* ── subbar ── */
+.subbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:.55rem 1.5rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.tool-btn{background:var(--ink);color:#f5f1eb;border:none;padding:.33rem .85rem;border-radius:4px;font-size:.72rem;cursor:pointer;transition:.2s}
+.tool-btn:hover{opacity:.8}
+.hint{font-size:.7rem;color:var(--muted);margin-left:auto}
+
+/* filter buttons */
+.filter-btn{background:transparent;border:1.5px solid #bbb;color:var(--muted);padding:.3rem .8rem;border-radius:4px;font-size:.72rem;cursor:pointer;transition:.2s}
+.filter-btn:hover{border-color:var(--gold);color:#a07800}
+.filter-btn.active-star{background:#e8b400;border-color:#e8b400;color:#fff;font-weight:bold}
+.filter-btn.active-tri{background:var(--tri);border-color:var(--tri);color:#fff;font-weight:bold}
+
+/* counts */
+#starCount,#triCount{font-size:.7rem;display:none;padding:2px 8px;border-radius:10px;border:1px solid}
+#starCount{color:#a07800;background:#fff9e0;border-color:#e8d080}
+#starCount.vis{display:inline}
+#triCount{color:#0e5e6f;background:#e0f7fa;border-color:#80deea}
+#triCount.vis{display:inline}
+
+/* part tabs */
+.part-tabs{display:flex;gap:.4rem;align-items:center;padding:0 1.5rem .55rem;background:var(--bg2);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.part-tab{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:.25rem .75rem;border-radius:4px;font-size:.7rem;cursor:pointer;transition:.2s}
+.part-tab:hover{border-color:var(--gold);color:var(--gold)}
+.part-tab.active{background:var(--ink);border-color:var(--ink);color:#f5f1eb;font-weight:bold}
+.part-tab-label{font-size:.68rem;color:var(--muted);margin-right:.2rem}
+
+/* ── table ── */
+.table-wrap{overflow-x:auto;padding-bottom:70px}
+table{width:100%;border-collapse:collapse;min-width:1100px}
+thead th{background:#e8e4da;color:var(--muted);font-size:.67rem;padding:.6rem 1.2rem;text-align:left;border-bottom:2px solid var(--border);letter-spacing:.06em;text-transform:uppercase}
+tbody tr{border-bottom:1px solid var(--border);transition:.15s}
+tbody tr:hover{background:rgba(184,134,11,.025)}
+td{padding:.8rem 1.1rem;vertical-align:top;line-height:1.65}
+
+/* id cell */
+.id-cell{width:64px;text-align:center;color:#bbb;font-size:11px;font-weight:700;border-right:1px solid var(--border);padding-top:.6rem}
+.word-cell{width:auto}
+.ans-cell{width:400px;border-left:1px dashed var(--border);padding:.8rem 1rem}
+
+/* ── Star + Triangle buttons ── */
+.mark-cell{width:46px;text-align:center;border-right:1px solid var(--border);padding:.5rem .2rem}
+.star-btn,.tri-btn{display:block;cursor:pointer;font-size:1.05rem;line-height:1.2;margin:0 auto 1px;color:#ddd;background:none;border:none;padding:0;transition:color .15s,transform .12s}
+.star-btn:hover{color:#e8b400;transform:scale(1.2)}
+.tri-btn:hover{color:var(--tri);transform:scale(1.2)}
+.star-btn.starred{color:#e8b400}
+.tri-btn.triad{color:var(--tri)}
+
+/* row highlight states */
+tr.is-starred{background:rgba(232,180,0,.04)!important}
+tr.is-starred .mark-cell{border-left:3px solid #e8b400}
+tr.is-triad{background:rgba(14,116,144,.04)!important}
+tr.is-starred.is-triad{background:linear-gradient(90deg, rgba(232,180,0,.04), rgba(14,116,144,.04))!important}
+tr.is-triad:not(.is-starred) .mark-cell{border-left:3px solid var(--tri)}
+tr.is-starred.is-triad .mark-cell{border-left:3px solid #8b5cf6}
+
+/* part badge */
+.part-badge{display:inline-block;font-size:.58rem;font-weight:700;padding:1px 5px;border-radius:3px;background:#e0ddd5;color:#777;margin-left:6px;vertical-align:middle;letter-spacing:.04em}
+
+/* ── sentence ── */
+.word-jp{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:500;line-height:1.9}
+.hl{color:var(--red);font-weight:700}
+em{font-style:normal;color:#bbb;font-size:.7rem;margin-left:4px}
+
+/* ── translation ── */
+.trans-box{display:none;margin-top:8px}
+.trans-box.vis{display:block}
+.trans-zh{font-size:.86rem;color:var(--muted);padding:6px 10px;background:#eeeae0;border-radius:4px;border-left:3px solid #c9c0b0;line-height:1.6}
+
+/* ── extra example ── */
+.ex2-wrap{display:none;margin-top:10px;padding:10px 12px;background:#fdf9ef;border-radius:6px;border-left:3px solid var(--gold)}
+.ex2-wrap.vis{display:block}
+.ex2-label{font-size:.62rem;color:var(--gold);font-weight:700;letter-spacing:.08em;margin-bottom:4px;text-transform:uppercase}
+.ex2-jp{font-family:'Shippori Mincho',serif;font-size:1rem;line-height:1.75;color:var(--ink)}
+.ex2-zh{font-size:.82rem;color:var(--muted);margin-top:4px;line-height:1.5}
+
+/* ── reveal button ── */
+.reveal-btn{background:#fff;border:1.5px solid var(--border);color:var(--muted);padding:.28rem .85rem;border-radius:4px;font-size:.7rem;cursor:pointer;margin-bottom:9px;transition:.15s;display:inline-flex;align-items:center;gap:4px}
+.reveal-btn:hover{border-color:var(--gold);color:var(--gold)}
+.answer-box{display:none}
+.answer-box.vis{display:block}
+
+/* ═══ Grammar Panel (Part 1 rich format) ═══ */
+.gp{border-radius:7px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 5px rgba(0,0,0,.06)}
+.gp-head{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;color:#fff}
+.gp-name{font-family:'Shippori Mincho',serif;font-size:1.05rem;font-weight:700;letter-spacing:.04em}
+.gp-badge{font-size:.6rem;font-weight:bold;background:rgba(255,255,255,.22);padding:2px 8px;border-radius:20px;letter-spacing:.06em;white-space:nowrap}
+.gp-body{background:#fff}
+.gp-row{display:flex;align-items:flex-start;border-bottom:1px solid #f0ede5;padding:5px 11px;gap:0}
+.gp-row:last-child{border-bottom:none}
+.gp-lbl{min-width:32px;font-size:.63rem;font-weight:800;color:#bbb;letter-spacing:.06em;padding-top:2px;flex-shrink:0;text-transform:uppercase}
+.gp-val{font-size:.8rem;color:var(--ink);line-height:1.55;flex:1}
+.gp-row.usage-row .gp-val{font-family:'Shippori Mincho',serif;font-size:.86rem;color:#555}
+.gp-row.mean-row{background:#f6fef8}.gp-row.mean-row .gp-val{font-weight:700;font-size:.9rem;color:var(--green)}
+.gp-row.nuance-row{background:#fdfcf8}.gp-row.nuance-row .gp-val{color:#555;font-size:.77rem}
+.gp-row.related-row .gp-val{color:var(--blue);font-size:.75rem}
+.cat-dep .gp-head{background:var(--dep)}.cat-cond .gp-head{background:var(--cond)}
+.cat-add .gp-head{background:var(--add)}.cat-time .gp-head{background:var(--time)}
+.cat-deg .gp-head{background:var(--deg)}.cat-persp .gp-head{background:var(--persp)}
+.cat-form .gp-head{background:var(--form)}.cat-neg .gp-head{background:var(--neg)}
+.cat-conc .gp-head{background:var(--conc)}
+.cat-dep .gp-body{border-top:3px solid var(--dep)}.cat-cond .gp-body{border-top:3px solid var(--cond)}
+.cat-add .gp-body{border-top:3px solid var(--add)}.cat-time .gp-body{border-top:3px solid var(--time)}
+.cat-deg .gp-body{border-top:3px solid var(--deg)}.cat-persp .gp-body{border-top:3px solid var(--persp)}
+.cat-form .gp-body{border-top:3px solid var(--form)}.cat-neg .gp-body{border-top:3px solid var(--neg)}
+.cat-conc .gp-body{border-top:3px solid var(--conc)}
+
+/* Simple answer panel (Parts 2-5) */
+.sp{border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.sp-head{background:#374151;color:#fff;padding:6px 10px;font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:700}
+.sp-body{background:#fff}
+.sp-row{border-bottom:1px solid #f0ede5;padding:5px 10px;display:flex;gap:0}
+.sp-row:last-child{border-bottom:none}
+.sp-lbl{min-width:32px;font-size:.63rem;font-weight:800;color:#bbb;padding-top:2px;flex-shrink:0}
+.sp-usage{font-size:.8rem;color:#555;flex:1;font-family:'Shippori Mincho',serif}
+.sp-mean{background:#f6fef8;}.sp-mean .sp-val{font-weight:700;font-size:.88rem;color:var(--green);flex:1}
+
+/* search highlight */
+.s-hl{background:#fff176;border-radius:2px;padding:0 1px}
+
+/* ── no results ── */
+.no-results{text-align:center;padding:3rem;color:var(--muted);font-size:.9rem}
+
+/* ── pagination ── */
+.pagination{position:fixed;bottom:0;left:0;width:100%;background:var(--ink);padding:10px;display:flex;justify-content:center;align-items:center;gap:18px;box-shadow:0 -2px 10px rgba(0,0,0,.3);z-index:100}
+.btn-page{background:var(--gold);border:none;color:#fff;padding:6px 20px;border-radius:4px;cursor:pointer;font-weight:bold;font-size:.83rem}
+.btn-page:disabled{background:#444;cursor:default}
+#pageInfo{color:#ddd;font-size:.8rem;min-width:70px;text-align:center}
+#totalInfo{color:#888;font-size:.68rem}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>N1 语法真题 <span style="font-size:.72rem;opacity:.5">全册合并版</span></h1>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="searchInput" type="text" placeholder="搜索语法点、例句、含义…" autocomplete="off">
+    <button class="search-clear" id="searchClear" title="清除">✕</button>
+  </div>
+  <span id="searchHint"></span>
+</div>
+
+<div class="subbar">
+  <button class="tool-btn" id="revealAllBtn">全部显示</button>
+  <button class="tool-btn" style="background:#555" id="hideAllBtn">全部隐藏</button>
+  <button class="filter-btn" id="starFilterBtn">☆ 仅显示星标</button>
+  <button class="filter-btn" id="triFilterBtn">△ 仅显示三角</button>
+  <span id="starCount"></span>
+  <span id="triCount"></span>
+  <span class="hint">点击 ☆ 标记难句 · 点击 △ 另设分类标记</span>
+</div>
+
+<div class="part-tabs">
+  <span class="part-tab-label">筛选Part：</span>
+  <button class="part-tab active" data-part="0">全部</button>
+  <button class="part-tab" data-part="1">Part 1 <small style="opacity:.6">(1–50)</small></button>
+  <button class="part-tab" data-part="2">Part 2 <small style="opacity:.6">(51–100)</small></button>
+  <button class="part-tab" data-part="3">Part 3 <small style="opacity:.6">(101–150)</small></button>
+  <button class="part-tab" data-part="4">Part 4 <small style="opacity:.6">(151–200)</small></button>
+  <button class="part-tab" data-part="5">Part 5 <small style="opacity:.6">(201–253)</small></button>
+</div>
+
+<div class="table-wrap">
+  <table id="vocabTable">
+    <thead>
+      <tr>
+        <th style="width:46px;text-align:center">★ △</th>
+        <th style="width:56px;text-align:center">No.</th>
+        <th>日语真题例句</th>
+        <th style="width:400px">语法解析</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<div class="pagination">
+  <button id="prevBtn" class="btn-page" onclick="changePage(-1)">◀ PREV</button>
+  <span id="pageInfo">1 / 1</span>
+  <span id="totalInfo"></span>
+  <button id="nextBtn" class="btn-page" onclick="changePage(1)">NEXT ▶</button>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   STORAGE KEYS
+══════════════════════════════════════════ */
+const STAR_KEY = 'n1grammar_merged_stars';
+const TRI_KEY  = 'n1grammar_merged_tris';
+let starred = new Set(JSON.parse(localStorage.getItem(STAR_KEY)||'[]'));
+let triad   = new Set(JSON.parse(localStorage.getItem(TRI_KEY)||'[]'));
+let starFilterOn = false;
+let triFilterOn  = false;
+let currentPart  = 0; // 0 = all
+let currentPage  = 0;
+const pageSize   = 20;
+let searchQuery  = '';
+
+function saveStars(){ localStorage.setItem(STAR_KEY, JSON.stringify([...starred])); updateCounts(); }
+function saveTris() { localStorage.setItem(TRI_KEY,  JSON.stringify([...triad]));   updateCounts(); }
+
+function updateCounts() {
+  const sc = starred.size, tc = triad.size;
+  const sel = document.getElementById('starCount');
+  sel.textContent = `★ ${sc} 条`;
+  sel.classList.toggle('vis', sc > 0);
+  const tel = document.getElementById('triCount');
+  tel.textContent = `△ ${tc} 条`;
+  tel.classList.toggle('vis', tc > 0);
+}
+
+/* ══════════════════════════════════════════
+   DATA
+   Part 1: object format {part, id, s, t, s2, t2, pt, usage, mean, nuance, related, cat}
+   Parts 2–5: array format [id, sentence, usage, mean, translation, s2, t2]
+   Normalised at the bottom into unified ALL_DATA array
+══════════════════════════════════════════ */
+const CAT_LABEL = {
+  dep:"存在依赖", cond:"条件逆接", add:"原因累加", time:"时间序列",
+  deg:"程度强调", persp:"视角立场", form:"正式文体", neg:"否定限定", conc:"逆接让步"
+};
+
+/* ===== PART 1 (1-50) ===== */
+const DATA1 = [
+/* ── 1. あっての ──────────────────── */
+{part:1,id:"1.1",
+ s:"経営者は 会社は社員<span class='hl'>あっての</span>ものであるということを忘れてはいけない <em>(23-12)</em>",
+ t:"经营者绝不能忘记——公司，是因为有员工才得以存在的。",
+ s2:"選手<span class='hl'>あっての</span>スポーツだ。競技者への敬意が何より大切なのだ。",
+ t2:"体育运动，因运动员而存在。对竞技者的尊重，才是最重要的。",
+ pt:"あっての", usage:"N(A) あっての N(B)　／　B は A あってのものだ",
+ mean:"有A才有B", nuance:"B 的存在以 A 为前提；前接名词，后项 B 多为抽象整体（事业、幸福等）；常带感谢或感慨语气。",
+ related:"〜があって初めて　／　〜のおかげで", cat:"dep"},
+
+{part:1,id:"1.2",
+ s:"今の私があるのも監督<span class='hl'>あっての</span>ことです。<em>(2010-12)</em>",
+ t:"我今日的成就，也全都是托了教练（的教导）的福。",
+ s2:"",t2:"",
+ pt:"あっての", usage:"N(A) あっての N(B)　／　B は A あってのものだ",
+ mean:"有A才有B", nuance:"B 的存在以 A 为前提；前接名词，后项 B 多为抽象整体（事业、幸福等）；常带感谢或感慨语气。",
+ related:"〜があって初めて　／　〜のおかげで", cat:"dep"},
+
+/* ── 2. 以上 ──────────────────────── */
+{part:1,id:"2.1",
+ s:"お客様に食事をお出しする<span class='hl'>以上</span>、衛生面の管理には、何よりも注意しております。",
+ t:"既然要将食物提供给客人，在卫生管理方面就要比任何事情都更加注意。",
+ s2:"約束した<span class='hl'>以上</span>は、どんなに困難であっても最後までやり遂げなければならない。",
+ t2:"既然已经承诺了，无论多么困难，都必须坚持到底。",
+ pt:"以上（は）", usage:"動詞・形容詞普通体 ／ N である＋以上（は）",
+ mean:"既然…就…（表决意）", nuance:"已进入某状态或做了某行为，就有对应的义务或必然结果；强调说话者的决意或道德责任感；与「からには」同义但更书面。",
+ related:"〜からには　／　〜上は", cat:"cond"},
+
+{part:1,id:"2.2",
+ s:"物事を始めてしまった<span class='hl'>以上</span> 途中でやめるわけにはいかない。<em>(2017-12)</em>",
+ t:"既然事情已经开始了，途中就没有理由放弃。",
+ s2:"",t2:"",
+ pt:"以上（は）", usage:"動詞・形容詞普通体 ／ N である＋以上（は）",
+ mean:"既然…就…（表决意）", nuance:"已进入某状态或做了某行为，就有对应的义务或必然结果；强调说话者的决意或道德责任感；与「からには」同义但更书面。",
+ related:"〜からには　／　〜上は", cat:"cond"},
+
+/* ── 3. うえに ────────────────────── */
+{part:1,id:"3",
+ s:"まとめるのに時間がかかる<span class='hl'>うえに</span>受講者からの評判も良くなかったことを踏まえ、今年度は選択式で行うことにした。<em>(24-7)</em>",
+ t:"综合考虑到不仅汇总花时间，学员评价也不理想，本年度决定改为选择题形式。",
+ s2:"この製品は値段が高い<span class='hl'>うえに</span>、性能も特に優れているわけではないので、売れていない。",
+ t2:"这款产品价格高，性能又不特别出色，所以卖得不好。",
+ pt:"うえに", usage:"動詞・形容詞普通体 ／ N である＋うえに",
+ mean:"不仅…而且（同向累加）", nuance:"在已有情况的基础上再加同方向的内容；与「ばかりか」相比不强调意外性，语气更平稳客观；正负面皆可使用。",
+ related:"〜ばかりか　／　〜に加えて　／　〜うえ（副詞）", cat:"add"},
+
+/* ── 4. たうえで ─────────────────── */
+{part:1,id:"4",
+ s:"本サービスを利用される方は、利用規約をご覧になった<span class='hl'>上で</span>、お申し込みください。<em>(13-7)</em>",
+ t:"使用本服务的用户，请在阅读完使用规约之后再行申请。",
+ s2:"十分に検討した<span class='hl'>上で</span>、ご返答いただければ幸いです。",
+ t2:"希望您充分考虑后再给予答复，不胜感激。",
+ pt:"〜た上で", usage:"V（た形）＋上で",
+ mean:"在…之后（以此为基础）", nuance:"强调先完成前项，以此为基础再做后项；隐含「慎重、有顺序」的语感；与「てから」相比语体更正式，多用于书面或商务场合。",
+ related:"〜てから　／　〜を踏まえて", cat:"time"},
+
+/* ── 5. るうえで ─────────────────── */
+{part:1,id:"5",
+ s:"この花火大会は、日本の夏を語る<span class='hl'>うえで</span>欠かせないイベントとして有名だ。<em>(20-12)</em>",
+ t:"这场烟花大会，作为谈及日本夏天时不可或缺的活动而广为人知。",
+ s2:"信頼関係を築く<span class='hl'>うえで</span>、正直さは何より重要な要素だ。",
+ t2:"在构建信任关系方面，诚实是最为重要的要素。",
+ pt:"〜るうえで", usage:"V（る形）＋うえで",
+ mean:"在…方面 ／ …时、在…场合", nuance:"表示「在某领域/范围内」；与「たうえで」不同，没有时间先后的含义，侧重于情境或功能范围的限定。",
+ related:"〜において　／　〜に関して　／　〜にあたって", cat:"persp"},
+
+/* ── 6. うちに（趁…）──────────────── */
+{part:1,id:"6",
+ s:"子供が寝ている<span class='hl'>うちに</span>、掃除する。",
+ t:"趁孩子睡觉的时候打扫卫生。",
+ s2:"気持ちが変わらない<span class='hl'>うちに</span>、彼に思いを伝えるべきだ。",
+ t2:"趁还没有改变心意，应该把心里话告诉他。",
+ pt:"うちに（趁…）", usage:"N の ／ V（連体形）＋うちに",
+ mean:"趁着…", nuance:"趁某状态持续期间做某事；隐含「状态不会永远持续」的时间紧迫感；带有「把握时机」的积极语感；侧重说话者主动利用该窗口期。",
+ related:"〜ているあいだに　／　〜前に", cat:"time"},
+
+/* ── 7. うちに（不知不觉）────────── */
+{part:1,id:"7.1",
+ s:"映画を見ている<span class='hl'>うちに</span>寝てしまった。",
+ t:"看着电影，不知不觉就睡着了。",
+ s2:"話し込んでいる<span class='hl'>うちに</span>、終電を逃してしまった。",
+ t2:"聊着聊着，不知不觉就错过了末班电车。",
+ pt:"うちに（不知不觉）", usage:"V（ている・ない形）＋うちに",
+ mean:"在…过程中，不知不觉…", nuance:"在某动作或状态持续的过程中，不经意间发生了另一变化；后项多为意料之外的结果（非说话者主动意图）；与「趁着」用法在接续形式上相似，需结合语境区分。",
+ related:"〜ているうちに変化が起きる　／　〜ているまに", cat:"time"},
+
+{part:1,id:"7.2",
+ s:"同僚の山下さんは、一緒に仕事をする<span class='hl'>うちに</span>実はよくしゃべる人だということが分かってきた。<em>(23-7)</em>",
+ t:"在与同事山下先生共事的过程中，渐渐发现他其实是个很健谈的人。",
+ s2:"",t2:"",
+ pt:"うちに（不知不觉）", usage:"V（ている・ない形）＋うちに",
+ mean:"在…过程中，不知不觉…", nuance:"在某动作或状态持续的过程中，不经意间发生了另一变化；后项多为意料之外的结果（非说话者主动意图）；与「趁着」用法在接续形式上相似，需结合语境区分。",
+ related:"〜ているうちに変化が起きる　／　〜ているまに", cat:"time"},
+
+/* ── 8. うちから ─────────────────── */
+{part:1,id:"8",
+ s:"できない理由ばかりを探して、やってもいない<span class='hl'>うちから</span>あきらめてしまう人に、成長はない。<em>(20-12)</em>",
+ t:"只知寻找做不到的理由，还没有尝试就先放弃的人，是不会有成长的。",
+ s2:"入社してもいない<span class='hl'>うちから</span>、上から目線で語るのはよくない。",
+ t2:"还没入职就摆出高高在上的姿态说话，这样不太妥当。",
+ pt:"うちから", usage:"V（ない形）＋うちから",
+ mean:"还没…就已经…", nuance:"某行为/状态尚未发生就已经开始做某事；常含批评或不满的语气，暗示「为时过早、言之过早」；与「うちに」相比更强调时间上的提前性。",
+ related:"〜ないうちに　／　〜まだ〜ていないのに", cat:"time"},
+
+/* ── 9. か…かのうちに ──────────── */
+{part:1,id:"9.1",
+ s:"太郎は「行ってきます」と言ったか言わないか<span class='hl'>のうちに</span>、家を出てしまった。",
+ t:"太郎话音刚落「我走了」，人就已经踏出了家门。",
+ s2:"卒業するかしないか<span class='hl'>のうちに</span>、彼女はもう次の夢に向かって動き出していた。",
+ t2:"刚刚毕业，她就已经向着下一个梦想迈出了步伐。",
+ pt:"か〜かのうちに", usage:"V(る/た)形 か + V(ない)形 か + のうちに",
+ mean:"刚一…就立刻…", nuance:"表示几乎在同一瞬间发生，强调「前项几乎未完成，后项就已开始」；边界比「たとたん」更模糊，强调时间极短、瞬间切换的感觉；文语色彩较强。",
+ related:"〜たとたん　／　〜や否や　／　〜かと思ったら", cat:"time"},
+
+{part:1,id:"9.2",
+ s:"電車のドアが開くか開かないか<span class='hl'>のうちに</span>、乗客が飛び出した。",
+ t:"电车门刚一打开，乘客们就冲了出来。",
+ s2:"",t2:"",
+ pt:"か〜かのうちに", usage:"V(る/た)形 か + V(ない)形 か + のうちに",
+ mean:"刚一…就立刻…", nuance:"表示几乎在同一瞬间发生，强调「前项几乎未完成，后项就已开始」；边界比「たとたん」更模糊，强调时间极短、瞬间切换的感觉；文语色彩较强。",
+ related:"〜たとたん　／　〜や否や　／　〜かと思ったら", cat:"time"},
+
+/* ── 10. かのころ ─────────────────── */
+{part:1,id:"10",
+ s:"私が小学校に入るか入らないか<span class='hl'>のころ</span>、父と川へ釣りに行った記憶がある。<em>(14-12)</em>",
+ t:"在我大约刚上小学前后，记得曾与父亲一起去河边钓鱼。",
+ s2:"彼が教師になるかならないか<span class='hl'>のころ</span>、ちょうど学校改革が始まった時期だ。",
+ t2:"大约在他刚成为教师的那段时期，恰好是学校改革启动的时候。",
+ pt:"か〜かのころ", usage:"V(る/た)形 か + V(ない)形 か + のころ",
+ mean:"大约在…那个时期前后", nuance:"表示时间边界模糊的「大约那会儿」；带有回忆的语感；比「ころ」更强调时间点的不确定性；常见于回忆叙述中。",
+ related:"〜のころ　／　〜ていたころ", cat:"time"},
+
+/* ── 11. 限り ──────────────────────── */
+{part:1,id:"11.1",
+ s:"応援してくれるファンが一人でもいる<span class='hl'>限り</span>、歌い続けます。<em>(17-7)</em>",
+ t:"只要还有一个粉丝在为我加油，我就会一直唱下去。",
+ s2:"体力が続く<span class='hl'>限りは</span>、山登りを続けたいと思っている。",
+ t2:"只要体力还允许，我就想一直坚持登山。",
+ pt:"〜限り（は）", usage:"V（連体形）／ N である＋限り（は）",
+ mean:"只要…就…", nuance:"表示「只要某条件持续成立，后项就成立」；条件通常是一种持续状态（而非瞬间结果）；与「ならば」相比更强调条件的持续性和说话者的意志。",
+ related:"〜する間は　／　〜かぎりにおいて", cat:"cond"},
+
+{part:1,id:"11.2",
+ s:"父は仕事が生きがいで、定年後も働ける<span class='hl'>かぎりは</span>働きたいと言っている。<em>(14-7)</em>",
+ t:"父亲以工作为生存意义，说退休后只要还能干就想继续工作。",
+ s2:"",t2:"",
+ pt:"〜限り（は）", usage:"V（連体形）／ N である＋限り（は）",
+ mean:"只要…就…", nuance:"表示「只要某条件持续成立，后项就成立」；条件通常是一种持续状态；与「ならば」相比更强调条件的持续性和说话者的意志。",
+ related:"〜する間は　／　〜かぎりにおいて", cat:"cond"},
+
+/* ── 12. を限りに ──────────────────── */
+{part:1,id:"12",
+ s:"今日<span class='hl'>を限りに</span>ギャンブルはやめる。<em>(10-12)</em>",
+ t:"以今天为终点，我再也不赌博了。",
+ s2:"今シーズン<span class='hl'>を限りに</span>、彼女は現役を引退すると発表した。",
+ t2:"她宣布以本赛季为最后，将退出现役。",
+ pt:"〜を限りに", usage:"N（時間・事件）＋を限りに",
+ mean:"以…为界 ／ 从此之后（不再）…", nuance:"以某时间点或事件为最后终结点；多用于郑重的宣告、通知，语感正式；后项常为「やめる・引退する」等表结束的动词。",
+ related:"〜を最後に　／　〜以降はもうしない", cat:"time"},
+
+/* ── 13. を最後に ─────────────────── */
+{part:1,id:"13",
+ s:"木村選手は、日本大会優勝<span class='hl'>を最後に</span>、競技から離れて正式に引退を表明した。<em>(14-7)</em>",
+ t:"木村选手以夺得全日赛冠军为终点，正式宣布离开竞技场、退役。",
+ s2:"この公演<span class='hl'>を最後に</span>、彼女は芸能活動を一切休止することを発表した。",
+ t2:"她宣布以此次演出为最后，将全面暂停演艺活动。",
+ pt:"〜を最後に", usage:"N（事件）＋を最後に",
+ mean:"以…为最后终点", nuance:"以某具体事件为终结点，此后不再延续；比「を限りに」更强调「以此为最高/最后的标志性时刻」；后接引退、停止、告别等内容。",
+ related:"〜を限りに　／　〜を機に", cat:"time"},
+
+/* ── 14. 限りでは ─────────────────── */
+{part:1,id:"14",
+ s:"私が知る<span class='hl'>限りでは</span>、このアプローチで分析している論文はこれまでにない。<em>(23-12)</em>",
+ t:"据我所知，目前还没有论文采用这种方法进行分析。",
+ s2:"私が調べた<span class='hl'>限りでは</span>、この薬に深刻な副作用の報告はまだない。",
+ t2:"据我调查所及，目前尚无关于该药物严重副作用的报告。",
+ pt:"〜限りでは", usage:"V（知る・調べる等）＋限りでは",
+ mean:"据…所知 ／ 在…范围内", nuance:"表示「在自己了解/调查到的范围内」，隐含对信息局限性的谦虚承认，暗示「可能在我不知道的地方有不同情况」。",
+ related:"〜に関して知る限り　／　〜範囲内では", cat:"persp"},
+
+/* ── 15. とは限らない ───────────────── */
+{part:1,id:"15",
+ s:"台風の進路によっては、午後の便が すべて 欠航にならない<span class='hl'>ともかぎらない</span>。<em>(19-12)</em>",
+ t:"视台风路径而定，下午的航班未必不会全部停航（不排除全部停飞的可能）。",
+ s2:"高い商品が必ずしも高品質だ<span class='hl'>とは限らない</span>。",
+ t2:"价格贵的商品，未必质量就好。",
+ pt:"〜とは（も）限らない", usage:"小句（普通体）＋とは（も）限らない",
+ mean:"未必 ／ 不一定…", nuance:"否定「绝对如此」的绝对化判断；常用于纠正过于简单化的推断；与「かならずしも〜ない」意近，但更强调「反例是存在的可能性」。",
+ related:"〜かならずしも〜ない　／　〜わけではない", cat:"neg"},
+
+/* ── 16. かと思いきや ─────────────── */
+{part:1,id:"16.1",
+ s:"たくさん人が並んでいたので待たされるか<span class='hl'>と思いきや</span>、意外にもすぐに案内された。<em>(21-12)</em>",
+ t:"因为排了很多人，本以为要等很久，没想到竟然意外地马上就被带位了。",
+ s2:"ようやく晴れた<span class='hl'>かと思いきや</span>、また雨が降り始めた。",
+ t2:"好不容易放晴了，没想到又开始下雨了。",
+ pt:"かと思いきや", usage:"V・A・N（普通体）＋かと思いきや",
+ mean:"（本以为…）没想到却…（强烈意外）", nuance:"表示「以为会是A，实际却是B」，强调出乎意料的落差；「思いきや」书面/文学语感更强；「かと思ったら・かと思えば」口语感较强，「思いきや」多见于文章叙述。",
+ related:"〜かと思ったら　／　〜たとたん　／　〜と思いきや", cat:"conc"},
+
+{part:1,id:"16.2",
+ s:"うちの猫は、突然甘えてきたり、そうか<span class='hl'>と思えば</span>呼んでも無視してどこかに行ってしまったりする。<em>(18-7)</em>",
+ t:"我家的猫，一会儿突然过来撒娇，转眼间又无视呼唤不知跑到哪里去了，真是难以捉摸。",
+ s2:"",t2:"",
+ pt:"かと思えば", usage:"普通体＋かと思えば（対比・前後の変化）",
+ mean:"刚以为…又…（对比转变）", nuance:"表示前后状态形成鲜明对比、瞬间切换；多用于描述变化无常的行为或天气；与「かと思ったら」意近，「かと思えば」更强调两种状态的对比感。",
+ related:"〜たかと思うと　／　〜と思ったら　／　〜かと思いきや", cat:"conc"},
+
+{part:1,id:"16.3",
+ s:"役作りに悩んでいるのか<span class='hl'>と思いきや</span>そうでもないという。<em>(11-7)</em>",
+ t:"本以为他正在为如何塑造角色而苦恼，据说其实并不是那样。",
+ s2:"",t2:"",
+ pt:"かと思いきや", usage:"普通体＋かと思いきや",
+ mean:"本以为…其实不然", nuance:"表示预想与现实的落差；文章叙述中常用；带有「出乎意料，结果相反」的语感。",
+ related:"〜かと思ったら　／　〜意外にも　／　〜ところが", cat:"conc"},
+
+/* ── 17. かというと ──────────────── */
+{part:1,id:"17.1",
+ s:"初めから宇宙飛行士になるつもりだった<span class='hl'>かっていうと</span>、そうじゃないんです！<em>(11-7)</em>",
+ t:"要问我是否从一开始就立志成为宇航员的话，其实并不是那样的！",
+ s2:"彼女の行動が完全に間違っている<span class='hl'>かというと</span>、必ずしもそうとは言えない。",
+ t2:"要说她的做法是否完全错误，也并不能一概而论。",
+ pt:"かというと ／ かといえば", usage:"小句（普通体）＋かというと ／ かといえば",
+ mean:"至于说…的话（引出转折或模糊化）", nuance:"通过提出一个疑问，引出「其实未必如此」的转折；常与否定或留有余地的结论搭配；有时仅作铺垫，表达「事情没那么简单」的语感。",
+ related:"〜かというと，そうではない　／　〜かどうかといえば", cat:"persp"},
+
+{part:1,id:"17.2",
+ s:"子育てをするのが母親でなくてはならない<span class='hl'>かというと</span>、必ずしもそうではない。<em>(24-12)</em>",
+ t:"至于说育儿是否必须由母亲承担，其实并不一定如此。",
+ s2:"",t2:"",
+ pt:"かというと ／ かといえば", usage:"小句（普通体）＋かというと ／ かといえば",
+ mean:"至于说…的话（引出转折或模糊化）", nuance:"通过提出一个疑问，引出「其实未必如此」的转折；常与否定或留有余地的结论搭配。",
+ related:"〜かというと，そうではない　／　〜かどうかといえば", cat:"persp"},
+
+/* ── 18. かねます ──────────────────── */
+{part:1,id:"18",
+ s:"商品ご使用後の返品対応は<span class='hl'>いたしかねます</span>ので、ご了承ください。<em>(12-7)</em>",
+ t:"商品一经使用，恕难办理退货，敬请谅解。",
+ s2:"お客様のご要望にはお応えし<span class='hl'>かねます</span>。何卒ご理解ください。",
+ t2:"我方恕难满足贵客的要求，恳请见谅。",
+ pt:"〜かねます", usage:"V（ます形）＋かねます",
+ mean:"难以办到（礼貌拒绝）", nuance:"婉转表示「实在难以做到」；用于商务或正式场合的有礼貌的拒绝；比「できません」更委婉，隐含「并非不想，而是做不到」的语感。",
+ related:"〜にはお応えできかねます　／　〜ことが難しい", cat:"form"},
+
+/* ── 19. かねない ──────────────────── */
+{part:1,id:"19.1",
+ s:"このままでは、せっかくの伝統技術が失われ<span class='hl'>かねない</span>。<em>(18-12)</em>",
+ t:"照这样下去，好不容易传承下来的传统技艺，恐怕会就此失传。",
+ s2:"睡眠不足が続くと、判断力が低下し、重大なミスを犯し<span class='hl'>かねない</span>。",
+ t2:"若持续睡眠不足，判断力会下降，恐怕会酿成严重失误。",
+ pt:"〜かねない", usage:"V（ます形）＋かねない",
+ mean:"恐怕会…（令人担忧的可能性）", nuance:"表达说话者对某件令人担忧之事的主观预测，通常指负面的可能性；带有警告或不安的语气；与「かもしれない」相比，「かねない」预测方向几乎总是负面的，且担忧程度更强。",
+ related:"〜おそれがある　／　〜かもしれない", cat:"neg"},
+
+{part:1,id:"19.2",
+ s:"就職先は慎重に選ばないと 「こんなはずではなかった」 ということに<span class='hl'>なりかねない</span>。<em>(21-7)</em>",
+ t:"如果不慎重选择就业单位，恐怕会落入「本不该如此」的境地。",
+ s2:"",t2:"",
+ pt:"〜かねない", usage:"V（ます形）＋かねない",
+ mean:"恐怕会…", nuance:"负面可能性的担忧；预测方向几乎总是负面，担忧程度强于「かもしれない」。",
+ related:"〜おそれがある　／　〜かもしれない", cat:"neg"},
+
+/* ── 20. ゆえに ──────────────────── */
+{part:1,id:"20.1",
+ s:"父親が有名な水泳選手<span class='hl'>であるがゆえに</span>彼はプレッシャーに苦しんできた。<em>(17-12)</em>",
+ t:"正因为父亲是著名的游泳选手，他一直承受着巨大的压力。",
+ s2:"完璧主義<span class='hl'>であるがゆえに</span>、細かいことにこだわりすぎて進捗が遅れてしまうことがある。",
+ t2:"正因为是完美主义者，有时会过于拘泥于细节而导致进度迟缓。",
+ pt:"（が）ゆえに ／ ゆえの", usage:"N の（である） ／ 普通体＋（が）ゆえに",
+ mean:"正因为…（文语原因）", nuance:"文语表达，表示「正是因为A这一特质，才导致了B」；书面语、演讲中常用；带有「此原因尤值得关注」的语感；「ゆえの＋N」作连体修饰时表「因A而产生的N」。",
+ related:"〜だからこそ　／　〜だけに　／　〜ために", cat:"add"},
+
+{part:1,id:"20.2",
+ s:"天才作曲家と呼ばれる山川氏だが、天才<span class='hl'>であるがゆえの</span>苦悩もあったという。<em>(16-7)</em>",
+ t:"山川先生被称为天才作曲家，但据说也有着只有天才才会有的苦恼。",
+ s2:"",t2:"",
+ pt:"（が）ゆえに ／ ゆえの", usage:"N の（である） ／ 普通体＋（が）ゆえに",
+ mean:"正因为…", nuance:"文语，「ゆえの＋N」作连体修饰，表「因A而产生的N」。",
+ related:"〜だからこそ　／　〜だけに　／　〜ために", cat:"add"},
+
+/* ── 21. からして ──────────────────── */
+{part:1,id:"21.1",
+ s:"責任感の強い彼の性格<span class='hl'>からして</span>、最後までやり通すに違いない。<em>(10-12)</em>",
+ t:"单从他极强的责任感这一点来看，他一定会坚持到底的。",
+ s2:"入口の雰囲気<span class='hl'>からして</span>、このレストランはかなりおいしそうだと思った。",
+ t2:"单从入口的氛围来看，我就觉得这家餐厅应该相当好吃。",
+ pt:"〜からして", usage:"N ＋ からして",
+ mean:"单从…来看（以此为判断依据）", nuance:"以某具体特征为切入点，推断整体；有时带有轻微批评语气（「からしておかしい」）；与「からすれば」相比，「からして」更强调具体的切入点，而非视角的立场。",
+ related:"〜からすれば　／　〜から判断して　／　〜だけでも", cat:"persp"},
+
+{part:1,id:"21.2",
+ s:"そもそもこの情報が、責任者である彼に伝わっていない<span class='hl'>ことからして</span>おかしい。<em>(10-7)</em>",
+ t:"单从这条信息竟然没有传达给身为负责人的他这一点来看，本身就有问题。",
+ s2:"",t2:"",
+ pt:"〜からして", usage:"N ／ 小句 ＋ からして",
+ mean:"单从…来看", nuance:"以某切入点推断整体，有时带轻微批评；「ことからして」接小句，「Nからして」接名词。",
+ related:"〜からすれば　／　〜から判断して", cat:"persp"},
+
+/* ── 22. からすれば ─────────────────── */
+{part:1,id:"22",
+ s:"通勤に片道2時間かかる私みたいな人間<span class='hl'>からすれば</span>、職場まで歩いて数分なんて人は本当にうらやましい。<em>(13-7)</em>",
+ t:"从我这种单程通勤要花两个小时的人来看，走路几分钟就能到公司的人，真的太令人羡慕了。",
+ s2:"長年経験を積んだ職人<span class='hl'>からすれば</span>、最近の若者の仕事への取り組み方には疑問を感じるだろう。",
+ t2:"从积累了多年经验的工匠角度来看，对近年来年轻人的工作方式可能会有所质疑吧。",
+ pt:"〜からすれば ／ からすると", usage:"N ＋ からすれば ／ からすると",
+ mean:"从…角度 ／ 立场来看", nuance:"从某人的立场或视角出发做判断；带有「不同人有不同看法」的客观感；与「にしてみれば」意近，但「からすれば」更侧重外部的观察性分析，语感稍客观。",
+ related:"〜にしてみれば　／　〜の立場からすると", cat:"persp"},
+
+/* ── 23. にしてみれば ──────────────── */
+{part:1,id:"23",
+ s:"あんなにきれいな海も地元の人<span class='hl'>にしてみれば</span>、日常の風景なのだろう。<em>(15-12)</em>",
+ t:"那样美丽的大海，对当地人来说，大概也只不过是日常的风景吧。",
+ s2:"親<span class='hl'>にしてみれば</span>、子供の将来はいつでも心配の種なのだろう。",
+ t2:"对父母来说，孩子的未来想必始终是一块心病。",
+ pt:"〜にしてみれば ／ にしてみると", usage:"N ＋ にしてみれば ／ にしてみると",
+ mean:"从…立场 ／ 视角来看（带共情）", nuance:"想象性地站在对方立场来理解其感受或判断，带有体谅、共情的语感；与「からすれば」相比，「にしてみれば」更主观，更带有「试着设身处地想想」的感觉。",
+ related:"〜からすれば　／　〜の立場になって考えると", cat:"persp"},
+
+/* ── 24. か否か ──────────────────── */
+{part:1,id:"24",
+ s:"情報が正しい<span class='hl'>か否か</span>だけでなく、いつのデータかを確認することも重要である。",
+ t:"不仅要确认信息是否准确，核实数据产生于何时也同样重要。",
+ s2:"その薬が本当に効果がある<span class='hl'>か否か</span>については、まだ研究の段階だ。",
+ t2:"关于该药物是否真的有效，目前仍处于研究阶段。",
+ pt:"か否か", usage:"V・A・N（普通体）＋か否か",
+ mean:"是否…", nuance:"书面语，相当于「かどうか」；多见于论文、报告、法律文书等正式文体；「か否か」比「かどうか」语体更郑重，更具客观讨论的语感。",
+ related:"〜かどうか（口语）　／　〜か否かを問わず", cat:"form"},
+
+/* ── 25. か否かにかかっている ──────── */
+{part:1,id:"25",
+ s:"企業の海外進出が成功するかどうかは、優秀な人材を確保できる<span class='hl'>か否かにかかっている</span>。<em>(22-12)</em>",
+ t:"企业能否成功进军海外，关键取决于能否确保优秀人才。",
+ s2:"今回のプロジェクトの成否は、チームが一致団結できる<span class='hl'>か否かにかかっている</span>。",
+ t2:"此次项目的成败，关键取决于团队能否凝心聚力。",
+ pt:"〜か否かにかかっている", usage:"V か否か ／ かどうか＋にかかっている",
+ mean:"取决于… ／ 关键在于…", nuance:"强调某关键因素对结果具有决定性作用；语感郑重正式；「〜にかかっている」本身有「悬于…」的含义，强调结果完全由前项决定。",
+ related:"〜次第だ　／　〜によって決まる", cat:"cond"},
+
+/* ── 26. 極まりない ───────────────── */
+{part:1,id:"26.1",
+ s:"間違い電話をかけてきて謝りもしないとは、失礼<span class='hl'>極まりない</span>。<em>(10-7)</em>",
+ t:"打了错误号码连道歉都不道歉，真是失礼透顶。",
+ s2:"公共の場で大声で電話するのは、迷惑<span class='hl'>極まりない</span>行為だ。",
+ t2:"在公共场所大声打电话，是极其扰人的行为。",
+ pt:"〜極まりない ／ 極まる", usage:"Nな形容词 ／ N ＋ 極まりない",
+ mean:"极其…（无以复加）", nuance:"表示程度极端，无以复加；通常用于负面评价（「失礼・危険・不愉快」等）；也可用于正面但较少见；是极强的书面表达，口语几乎不用。",
+ related:"〜この上ない　／　〜以上のものはない", cat:"deg"},
+
+{part:1,id:"26.2",
+ s:"冬山に単独で登るのは、危険<span class='hl'>極まりない</span>行為だ。<em>(13-12)</em>",
+ t:"单独攀登冬山，是极其危险的行为。",
+ s2:"",t2:"",
+ pt:"〜極まりない", usage:"Nな形容词 ／ N ＋ 極まりない",
+ mean:"极其…（无以复加）", nuance:"程度极端，书面语，几乎只用于负面。",
+ related:"〜この上ない　／　〜以上のものはない", cat:"deg"},
+
+/* ── 27. 見込みだ ────────────────── */
+{part:1,id:"27.1",
+ s:"明日は西日本を中心に風雨が強まる<span class='hl'>見込みだ</span>。<em>(24-7)</em>",
+ t:"预计明天以西日本为中心，风雨将会增强。",
+ s2:"新薬の臨床試験は、来年中には完了する<span class='hl'>見込みだ</span>。",
+ t2:"新药的临床试验，预计将于明年内完成。",
+ pt:"〜見込みだ ／ 見込みがある", usage:"V（る・ない）形 ／ N の＋見込みだ",
+ mean:"预计…（客观预测）", nuance:"基于客观数据或现有情况做出预测；语感客观正式，多见于新闻、报告、公告等；与「つもりだ」（主观意愿）不同，是客观推断；与「予定」相比，「見込み」更强调不确定性。",
+ related:"〜と予想される　／　〜ようだ（推量）", cat:"form"},
+
+{part:1,id:"27.2",
+ s:"来月には1000万人を超える<span class='hl'>見込みだ</span>という。<em>(22-12)</em>",
+ t:"据说下个月预计访客量将突破1000万人。",
+ s2:"",t2:"",
+ pt:"〜見込みだ", usage:"V（る・ない）形 ／ N の＋見込みだ",
+ mean:"预计…", nuance:"客观预测，多见于新闻报告。",
+ related:"〜と予想される　／　〜予定", cat:"form"},
+
+/* ── 28. くらい ──────────────────── */
+{part:1,id:"28.1",
+ s:"今日は食事をするのも時間が惜しい<span class='hl'>くらい</span>忙しい一日だった。<em>(2019-12)</em>",
+ t:"今天是忙得连吃饭的时间都觉得可惜的一天。",
+ s2:"彼女の歌は、思わず涙がこぼれる<span class='hl'>くらい</span>感動的だった。",
+ t2:"她的歌声感人至深，令人情不自禁地流下泪来。",
+ pt:"〜くらい ／ ぐらい（程度）", usage:"V（普通体）／ A ／ N ＋ くらい",
+ mean:"达到…的程度", nuance:"表示以某行为或状态来类比程度的强烈；用法多样：①极端程度「泣けるくらい感動」②心境「読んでみようくらいの気持ち」③最低限度「挨拶くらいしろ」；需结合语境判断具体含义。",
+ related:"〜ほど（程度）　／　〜だけ（最低限度）", cat:"deg"},
+
+{part:1,id:"28.2",
+ s:"今まで時間をかけてたのが、ばかばかしく思える<span class='hl'>くらい</span>簡単に計算できたよ。<em>(2011.7)</em>",
+ t:"计算变得如此简单，以至于觉得以前花那么多时间真是太可笑了。",
+ s2:"",t2:"",
+ pt:"〜くらい（程度）", usage:"V（普通体）＋ くらい",
+ mean:"达到…的程度", nuance:"以「过去行为显得荒谬」来衬托当前状态的程度之高。",
+ related:"〜ほど", cat:"deg"},
+
+{part:1,id:"28.3",
+ s:"话題の本だから読んでみようか<span class='hl'>ぐらい</span>の気持ちでしかなかったが、一気に読んでしまった。<em>(13-12)</em>",
+ t:"本来只不过抱着「是热门书，姑且读读看吧」这种轻松的想法，结果一口气就读完了。",
+ s2:"",t2:"",
+ pt:"〜くらいの気持ちで", usage:"V か ＋ くらいの気持ちで",
+ mean:"不过是…的程度（心境轻松）", nuance:"表示做某事时的轻松、随意心态，「只是随便试试」的感觉，暗示并非带着强烈目的。",
+ related:"〜ていどの気持ちで　／　〜くらいしか思っていなかった", cat:"deg"},
+
+{part:1,id:"28.4",
+ s:"さっきの話が冗談だってこと<span class='hl'>くらいわかるだろうに</span>単純な彼は簡単に信じてしまった。<em>(10-12)</em>",
+ t:"明明连刚才那番话是玩笑都应该能看出来，他却简单地信了，真是单纯。",
+ s2:"",t2:"",
+ pt:"〜くらいわかる / 〜くらいわかるだろうに", usage:"小句＋くらいわかるだろう（に）",
+ mean:"连…这点程度都应该明白吧（带责备语气）", nuance:"表示「就连这么显而易见的事都应该能懂吧」，带有轻微责备或惋惜语气；「だろうに」表示反事实的感慨。",
+ related:"〜ていどのことはわかる", cat:"deg"},
+
+/* ── 29. こそ…が ──────────────────── */
+{part:1,id:"29.1",
+ s:"積り<span class='hl'>こそしなかったが</span>午前中 ずっと雪が降っていた。<em>(24-12)</em>",
+ t:"雪虽然没有积起来，但整个上午都在下雪。",
+ s2:"理解<span class='hl'>こそできたが</span>、実際に使えるかどうかはまだ自信がない。",
+ t2:"理解倒是理解了，但实际上能不能运用，还没有把握。",
+ pt:"（N）こそ〜（が）", usage:"N こそ ＋ V（否定 ／ 肯定）＋ が",
+ mean:"虽然…但… ／ …倒是…（强调转折）", nuance:"通过「こそ」强调前项是事实，同时引出转折的后项；前项被「こそ」承认，后项揭示不足或例外；带有「A 是 A，但 B 也是真的」的语感。",
+ related:"〜Aは Aが　／　〜確かに〜が", cat:"conc"},
+
+{part:1,id:"29.2",
+ s:"優勝<span class='hl'>こそ逃したが</span>、自己ベストを更新する好成績を収めた。<em>(19-7)</em>",
+ t:"虽然与冠军失之交臂，但取得了刷新个人最佳成绩的好成绩。",
+ s2:"",t2:"",
+ pt:"（N）こそ〜（が）", usage:"N こそ ＋ V（否定）＋ が",
+ mean:"虽然…但…", nuance:"「こそ」强调承认前项（失去冠军），后项揭示补偿性的成果。",
+ related:"〜Aは Aが　／　〜確かに〜が", cat:"conc"},
+
+/* ── 30. 今でこそ ──────────────────── */
+{part:1,id:"30",
+ s:"今で<span class='hl'>こそ一流企業と言われるが</span>もともとは小さな町工場だった。<em>(2011-7)</em>",
+ t:"虽然现在被称为一流企业，但原本只不过是一家小作坊。",
+ s2:"今で<span class='hl'>こそ</span>自信を持って話せるが、昔は人前で話すのがとても苦手だった。",
+ t2:"虽然现在能够自信地开口说话，但从前非常不擅长在众人面前发言。",
+ pt:"今でこそ〜が", usage:"今でこそ ＋ 文（肯定）＋ が，昔は〜",
+ mean:"虽然现在…但以前…（今昔对比）", nuance:"通过今昔对比表达感慨，隐含「来之不易」或「变化之大」的感叹；「今でこそ」固定搭配，常接后项的但是（昔は/もともとは/かつては）。",
+ related:"〜ようになった　／　〜かつては〜だった", cat:"conc"},
+
+/* ── 31. ごとく ──────────────────── */
+{part:1,id:"31.1",
+ s:"他人を眺める<span class='hl'>がごとく</span>、自らを客観的に観察して行う精神活動である。<em>(24-12)</em>",
+ t:"（自我反省）是如同审视他人一般，客观地观察自己的精神活动。",
+ s2:"水が低いところへ流れる<span class='hl'>がごとく</span>、人は本能的に楽な道を選ぼうとする。",
+ t2:"正如水往低处流，人本能地倾向于选择更轻松的道路。",
+ pt:"〜（が）ごとく ／ の如く", usage:"V（辞書形）＋（が）ごとく ／ N の ごとく",
+ mean:"如同…一样（文学比喻）", nuance:"高度书面语/文学语，表示「如同、宛如」；与「ように」同义但语感更文雅、更庄重；多见于文学作品、演讲、经典文章；「の如く」为汉文训读风格，更古典。",
+ related:"〜のように　／　〜の如し（より古典的）", cat:"form"},
+
+{part:1,id:"31.2",
+ s:"事実ではないにもかかわらず、あたかも事実<span class='hl'>であるかのごとく</span>報道されたことは遺憾である。<em>(24-7)</em>",
+ t:"明明不是事实，却被报道得如同事实一般，对此深表遗憾。",
+ s2:"",t2:"",
+ pt:"〜（が）ごとく ／ かのごとく", usage:"〜であるかのごとく（反事实比喻）",
+ mean:"如同…一般（实际上并非如此）", nuance:"「あたかも〜かのごとく」为固定搭配，表「明明不是，却表现得好像是」；文言色彩浓重，带批评或惊讶语气。",
+ related:"〜まるで〜のように　／　〜あたかも〜かのように", cat:"form"},
+
+/* ── 32. ごとき ──────────────────── */
+{part:1,id:"32",
+ s:"こんな大役が 私<span class='hl'>ごとき</span>新人に務まるのかと不安でいっぱいでした。<em>(18-7)</em>",
+ t:"我满心忐忑，不知像我这样的新人能否胜任这么重要的职责。",
+ s2:"このような難しい判断が、経験もない私<span class='hl'>ごとき</span>者にできるとは思えない。",
+ t2:"我不认为像我这样毫无经验的人，能够做出如此困难的判断。",
+ pt:"〜ごとき（謙遜 ／ 軽蔑）", usage:"N ＋ ごとき（＋N）",
+ mean:"像…这样的（谦辞 ／ 蔑称）", nuance:"接名词，表示「像…这样的（卑微）存在」；①自谦：「私ごとき」表示自己微不足道；②蔑称：「お前ごとき」含轻视；古风语感，现代书面/演讲中偶尔使用；口语几乎不用。",
+ related:"〜のような　／　〜みたいな（口語）", cat:"form"},
+
+/* ── 33. ことなく ────────────────── */
+{part:1,id:"33",
+ s:"患者を待たせる<span class='hl'>ことなく</span>診察できるように予約制を導入する。<em>(19-7)</em>",
+ t:"为了能让患者无需等待便可就诊，将引入预约制。",
+ s2:"彼は一切の不満を口にする<span class='hl'>ことなく</span>、黙々と作業を続けた。",
+ t2:"他没有说一句怨言，默默地持续着工作。",
+ pt:"〜ことなく", usage:"V（辞書形）＋ことなく",
+ mean:"不…地（不做前项，直接做后项）", nuance:"表示「不做某事就做另一件事」；隐含「前项是自然或预期会有的，但实际上没有发生」；书面语感较强，与「〜しないで」同义但更郑重。",
+ related:"〜ないで　／　〜ことなしに", cat:"neg"},
+
+/* ── 34. ことなしに ──────────────── */
+{part:1,id:"34",
+ s:"地域住民の同意を得る<span class='hl'>ことなしに</span>進めたとして市長を訴えた。<em>(18-7)</em>",
+ t:"市民起诉了市长，称其在未获得当地居民同意的情况下便推进开发。",
+ s2:"自分で努力する<span class='hl'>ことなしに</span>、成功をつかむことはできない。",
+ t2:"没有自身的努力，就无法取得成功。",
+ pt:"〜ことなしに", usage:"V（辞書形）＋ことなしに",
+ mean:"没有…就…（缺少前项则后项不成立）", nuance:"与「ことなく」近义，但「ことなしに」更强调「缺少前项则后项在逻辑上不可能成立」的必要条件关系；语气更强、更正式；多见于书面表达。",
+ related:"〜ないかぎり〜できない　／　〜ことなく", cat:"neg"},
+
+/* ── 35. ことは否めない ───────────── */
+{part:1,id:"35",
+ s:"体力が落ちてきた<span class='hl'>ことは否めない</span>が、高い技術力に期待している。<em>(17-7)</em>",
+ t:"体力有所下滑，这一点不可否认；但我依然对他高超的技术实力抱有期待。",
+ s2:"少子化が社会全体に大きな影響を与えること<span class='hl'>は否めない</span>が、適切な対策が必要だ。",
+ t2:"少子化对整个社会产生深远影响，这是无可否认的；但有必要采取适当的对策。",
+ pt:"〜ことは否めない", usage:"小句（普通体）＋ことは否めない",
+ mean:"不可否认…", nuance:"承认某不利或令人不快的事实，常后接「が・しかし」引出转折补充；隐含「承认此事，但并非全面否定」的说话立场。",
+ related:"〜は事実だ　／　〜は間違いない　／　〜を認めざるを得ない", cat:"conc"},
+
+/* ── 36. ことから ──────────────────── */
+{part:1,id:"36.1",
+ s:"この辺は桜の木が多い<span class='hl'>ことから</span>、桜町と呼ばれる。",
+ t:"因为这一带樱花树众多，所以被称为「樱町」。",
+ s2:"彼が突然黙り込んだ<span class='hl'>ことから</span>、何か深刻な問題が起きたのだと察した。",
+ t2:"从他突然沉默不语这一现象，我察觉到出了什么严重的问题。",
+ pt:"〜ことから", usage:"小句（普通体）＋ことから",
+ mean:"因…（以此为依据 ／ 由来）", nuance:"以某具体现象或事实作为推论、命名、判断的依据；与「ので・から」相比更强调「以此为线索推导」的逻辑关系；「地名・名前がAと呼ばれることから」为常见搭配。",
+ related:"〜ため　／　〜ので　／　〜を根拠に", cat:"add"},
+
+{part:1,id:"36.2",
+ s:"児童数が増加して対応しきれなくなった<span class='hl'>ことから</span>、新しい校舎が建設された。<em>(22-12)</em>",
+ t:"由于学生人数增加导致应对不及，因此新建了校舍。",
+ s2:"",t2:"",
+ pt:"〜ことから", usage:"小句（普通体）＋ことから",
+ mean:"因…（以此为依据）", nuance:"以具体事实为推导或因果依据，语感客观。",
+ related:"〜ため　／　〜ので", cat:"add"},
+
+/* ── 37. ことだから ──────────────── */
+{part:1,id:"37.1",
+ s:"彼女の<span class='hl'>ことだから</span>、きっと手伝うでしょう。",
+ t:"正因为是她（了解她的为人），一定愿意帮忙的吧。",
+ s2:"先生の<span class='hl'>ことだから</span>、きっと最後まで丁寧に指導してくださるだろう。",
+ t2:"毕竟是那位老师（了解他一贯的风格），想必一定会耐心指导到最后的吧。",
+ pt:"〜ことだから ／ のことだから", usage:"N の ことだから",
+ mean:"正因为是…（了解其性格，因此推断）", nuance:"基于对某人性格或某情况特殊性的了解做出推断；带有「我了解他/她，所以可以预判」的亲近感；常用于说话者熟知的对象。",
+ related:"〜だから（一般的な理由）　／　〜性格からして", cat:"persp"},
+
+{part:1,id:"37.2",
+ s:"留学している息子も帰ってくる<span class='hl'>ことだから</span>、久しぶりに家族旅行に行こう。<em>(19-7)</em>",
+ t:"既然在外留学的儿子也要回来了（这是个好契机），不如久违地全家去旅行吧。",
+ s2:"",t2:"",
+ pt:"〜ことだから（契機）", usage:"小句 ＋ ことだから",
+ mean:"既然…（以此为契机）", nuance:"以某特定情况为契机，引出建议或感慨；与表性格推断的「ことだから」区别在于，此处是以「当前情况」而非「性格特点」为依据。",
+ related:"〜だから　／　〜ことだし", cat:"persp"},
+
+/* ── 38. ことに ──────────────────── */
+{part:1,id:"38",
+ s:"驚いた<span class='hl'>ことに</span>、小学生が高校レベルの数学の問題をすらすらと解いてみせた。<em>(24-12)</em>",
+ t:"令人惊讶的是，那个小学生竟然流畅地解出了高中水平的数学题。",
+ s2:"残念な<span class='hl'>ことに</span>、楽しみにしていたコンサートが突然中止になってしまった。",
+ t2:"遗憾的是，一直期待着的音乐会突然取消了。",
+ pt:"〜ことに（は）", usage:"情感形容词（た・い・な形）＋ことに（は）",
+ mean:"令人…的是…（情感感叹）", nuance:"放在句首，表达说话者对后述事实的情感反应（惊讶、高兴、遗憾等）；前接情感类形容词或动词；「ことには」更郑重；常见形式：驚いたことに、嬉しいことに、残念なことに。",
+ related:"〜ことには〜という　／　〜は〜だが", cat:"deg"},
+
+/* ── 39. AことはAが ─────────────── */
+{part:1,id:"39",
+ s:"読む<span class='hl'>ことは読んだが</span> あまり理解できたとは言えない。<em>(19-12)</em>",
+ t:"读倒是读了，但很难说真正读懂了多少。",
+ s2:"参加する<span class='hl'>ことは参加したが</span>、特にやる気があったわけではなかった。",
+ t2:"参加倒是参加了，但并非特别有积极性。",
+ pt:"AことはAが", usage:"V(辞書形) ことは V(た形) が",
+ mean:"…倒是…，但…（承认前项，引出不足）", nuance:"承认前项是事实，但引出转折，强调「做倒是做了，但有所欠缺」；常用于谦虚或带有遗憾的表达；与「こそ〜が」相比，更侧重对动作事实的平淡确认。",
+ related:"〜はするが　／　〜たは確かだが", cat:"conc"},
+
+/* ── 40. はするが ──────────────────── */
+{part:1,id:"40",
+ s:"まだ使え<span class='hl'>はするが</span>、使う機会がなさそうなので処分しようと思う。<em>(24-7)</em>",
+ t:"还能用倒是还能用，但看起来没什么使用机会了，打算处理掉。",
+ s2:"理解<span class='hl'>はするが</span>、感情的にはどうしても納得できない。",
+ t2:"理解倒是理解，但感情上实在无法接受。",
+ pt:"〜はするが", usage:"V（ます形）＋ はするが ／ V（辞書形）＋ ことはするが",
+ mean:"…倒是…，但是…", nuance:"承认前项同时强调后项的限制或问题；通过「は」的对比强调，使转折语气比单纯的「が」更强；与「AことはAが」意近，但「はするが」更强调对比的鲜明性。",
+ related:"〜AことはAが　／　〜ことは確かだが", cat:"conc"},
+
+/* ── 41. こともあって ─────────────── */
+{part:1,id:"41.1",
+ s:"ペンギンの赤ちゃんが生まれた<span class='hl'>こともあって</span>、にぎわっている。<em>(17-7)</em>",
+ t:"也因为企鹅宝宝出生了这一原因，（动物园）比平时更加热闹。",
+ s2:"締め切りが近い<span class='hl'>こともあって</span>、今週はずっと残業が続いている。",
+ t2:"也因为截止日期临近，这周一直在加班。",
+ pt:"〜こともあって", usage:"小句（普通体）＋ こともあって",
+ mean:"也因为有…这一原因（多因素之一）", nuance:"列举原因之一，「こともあって」暗示还有其他原因，只是特别提出这一点；语气较平和客观；与「から」「ので」相比更强调「多重原因之一」的含义。",
+ related:"〜こともあり　／　〜おかげで　／　〜ので（単純な原因）", cat:"add"},
+
+{part:1,id:"41.2",
+ s:"みんな年が近い<span class='hl'>こともあって</span>同世代ならではの話で盛り上がっています。<em>(10-7)</em>",
+ t:"也因为大家年龄相近，正聊着只有同代人才有的话题，气氛热烈。",
+ s2:"",t2:"",
+ pt:"〜こともあって", usage:"小句（普通体）＋ こともあって",
+ mean:"也因为有…这一原因", nuance:"多重原因之一，语气平和，带客观列举感。",
+ related:"〜こともあり　／　〜おかげで", cat:"add"},
+
+{part:1,id:"41.3",
+ s:"症状が似ている<span class='hl'>こともあって</span>自分は花粉症だという自覚がないケースもある。<em>(22-12)</em>",
+ t:"也因为（花粉症）症状与其他疾病相似，也有人没有意识到自己患了花粉症。",
+ s2:"",t2:"",
+ pt:"〜こともあって", usage:"小句（普通体）＋ こともあって",
+ mean:"也因为有…这一原因", nuance:"多重原因之一；原文中「症状が似ている」指花粉症症状与感冒等疾病相似，「感冒」并未在原句中出现，翻译时请注意不要添加原句没有的信息。",
+ related:"〜こともあり　／　〜おかげで", cat:"add"},
+
+/* ── 42. さえすれば ──────────────── */
+{part:1,id:"42",
+ s:"謝り<span class='hl'>さえすれば</span>許す。",
+ t:"只要道歉，我就原谅你。",
+ s2:"この薬を毎日飲み<span class='hl'>さえすれば</span>、症状は改善されるはずだ。",
+ t2:"只要每天坚持服用这种药，症状应该就会好转。",
+ pt:"〜さえすれば", usage:"V（ます形）＋ さえすれば",
+ mean:"只要…就…（充分条件）", nuance:"强调「只要做了这一件事就足够了」，暗示其他条件都不重要，只需满足前项；带有「这是充分且唯一的条件」的含义；与「えば」相比更强调对条件的极度简化。",
+ related:"〜するだけでいい　／　〜えば（一般条件）", cat:"cond"},
+
+/* ── 43. さえしなければ ──────────── */
+{part:1,id:"43",
+ s:"水やりを忘れ<span class='hl'>さえしなければ</span>ちゃんと育ちますよ。<em>(10-12)</em>",
+ t:"只要不忘记浇水，就能好好生长哦。",
+ s2:"余計なことを言い<span class='hl'>さえしなければ</span>、もめ事にはならなかったはずだ。",
+ t2:"只要没有说多余的话，就不会引起争执的。",
+ pt:"〜さえしなければ", usage:"V（ます形）＋ さえしなければ",
+ mean:"只要不…就…（唯一禁止条件）", nuance:"「さえすれば」的否定形式，强调「只要避免这一件事就没有问题」；暗示这是唯一需要避免的禁忌条件。",
+ related:"〜なければそれでいい　／　〜ないかぎり", cat:"cond"},
+
+/* ── 44. でさえも ──────────────────── */
+{part:1,id:"44.1",
+ s:"経験を積んだ昆虫学者<span class='hl'>でさえも</span>迷うほど判別が難しい場合もあるそうだ。<em>(23-7)</em>",
+ t:"据说有些情况下，就连经验丰富的昆虫学家也难以辨别。",
+ s2:"長年この地域に住んでいる住民<span class='hl'>でさえも</span>、その道の存在を知らなかった。",
+ t2:"就连在这一带居住多年的居民，也不知道那条路的存在。",
+ pt:"〜でさえも ／ においてさえ", usage:"N ＋ でさえも ／ においてさえ",
+ mean:"就连…也（极端例举）", nuance:"以极端的例子来强调「连这种情况都如此，普通情况就更不用说了」；「でさえも」接名词，「においてさえ」接表时代/场合的名词，「〜さえ〜ない」整体为否定形；比「でも」强调程度更极端。",
+ related:"〜でも〜ない　／　〜までもなく", cat:"deg"},
+
+{part:1,id:"44.2",
+ s:"脳科学の研究が進んだ現代<span class='hl'>においてさえ</span>、解明できていない部分は多い。<em>(17-7)</em>",
+ t:"即便在脑科学研究高度发展的当代，仍有许多尚未解明的部分。",
+ s2:"",t2:"",
+ pt:"〜においてさえ ／ でさえも", usage:"N ＋ においてさえ ／ でさえも",
+ mean:"就连…也（极端例举）", nuance:"「においてさえ」接表场合/时代的名词，强调即便在最先进的条件下也如此。",
+ related:"〜でも〜ない　／　〜ほどのものでも", cat:"deg"},
+
+/* ── 45. 次第で ──────────────────── */
+{part:1,id:"45",
+ s:"インターネットの価値は使う人の使い方<span class='hl'>次第で</span>決まるものだと思う。<em>(12-7)</em>",
+ t:"我认为互联网的价值，取决于使用者如何去运用它。",
+ s2:"努力<span class='hl'>次第で</span>、どんな夢でも実現できると私は信じている。",
+ t2:"我相信，凭借努力，任何梦想都能够实现。",
+ pt:"〜次第で ／ 次第だ", usage:"N ＋ 次第で ／ 次第だ",
+ mean:"全凭… ／ 取决于…", nuance:"强调前项是决定后项的关键变量；语感客观；「次第で」接前项并带出后项的变化，「次第だ」作谓语；与「によって（は）」近义，但「次第」更强调完全依赖于前项。",
+ related:"〜によって（は）　／　〜による　／　〜に左右される", cat:"cond"},
+
+/* ── 46. 次第では ──────────────────── */
+{part:1,id:"46",
+ s:"復旧状況<span class='hl'>次第では</span>、営業再開が遅れる可能性があります。<em>(16-12)</em>",
+ t:"视修复进展情况而定，恢复营业的时间可能会有所推迟，敬请谅解。",
+ s2:"天候<span class='hl'>次第では</span>、登山を中止することもありえます。",
+ t2:"视天气情况，也有可能取消登山计划。",
+ pt:"〜次第では", usage:"N ＋ 次第では",
+ mean:"根据…情况，有可能…", nuance:"在「次第で」的基础上加「は」，表示「在前项的某种特定情况下，后项有可能发生」；比「次第で」更强调条件的不确定性，带有「假如情况不好」的预设语感。",
+ related:"〜によっては　／　〜場合によっては", cat:"cond"},
+
+/* ── 47. 次第です ──────────────────── */
+{part:1,id:"47",
+ s:"林先生にぜひご講演をお願いしたく、ご連絡した<span class='hl'>次第です</span>。<em>(21-7)</em>",
+ t:"因为诚心希望能邀请林老师进行演讲，这就是我此次联系您的原委。",
+ s2:"急いでご報告したい件がございまして、ご連絡した<span class='hl'>次第です</span>。",
+ t2:"因有急需汇报的事项，特此联系，还望见谅。",
+ pt:"〜次第です", usage:"V（た形）＋ 次第です",
+ mean:"（事情的）原委 ／ 这就是…的缘由", nuance:"用于商务书信或正式场合，说明联系或行动的来龙去脉；相当于「というわけです」但语体更正式；隐含「以上就是（让您看到的）情况」的谦恭语感。",
+ related:"〜というわけです（カジュアル）　／　〜ためです", cat:"form"},
+
+/* ── 48. 分 ──────────────────────── */
+{part:1,id:"48",
+ s:"値段は高めだが手間がかかっている<span class='hl'>分</span>、他店とは比べ物にならないおいしさだ。<em>(13-12)</em>",
+ t:"价格虽然偏高，但因为花了相应的工夫，美味程度是其他店无法比拟的。",
+ s2:"練習した<span class='hl'>分だけ</span>、実力は必ずついてくる。",
+ t2:"付出多少练习，实力就一定会相应提升。",
+ pt:"〜分（ぶん）", usage:"V（た形）＋ 分（だけ）　／　N の分",
+ mean:"与…相应地 ／ 相当于…的程度（正比）", nuance:"表示投入/付出与结果之间的对应比例关系；「〜分だけ」强调「多少投入就有多少回报」的正比；也可表示「损失的那一部分」（A が多い分 B が少ない）；与「だけ」搭配更强调比例。",
+ related:"〜だけ〜　／　〜に比例して", cat:"cond"},
+
+/* ── 49. 〜している（过去经历）────── */
+{part:1,id:"49",
+ s:"次の相手とは前回一度<span class='hl'>対戦している</span>。今回は絶対に勝ちたい。<em>(20-12)</em>",
+ t:"和下一位对手，上一次曾交手过一次。这次一定要赢。",
+ s2:"私はあの俳優のステージを一度だけ生で見<span class='hl'>ている</span>。",
+ t2:"我曾经现场亲眼看过那位演员的舞台演出一次。",
+ pt:"〜している（経験の記録）", usage:"V（て形）＋ いる",
+ mean:"曾经（有过某经历，作为客观事实存在）", nuance:"用「〜している」表达「曾经经历过…，该事实作为过去经历存留于现在」；与「〜たことがある」相比，更客观、更陈述化，不强调主观感受，多见于新闻、比赛报道、简历等；带有「这是可查证的客观记录」的语感。",
+ related:"〜たことがある（経験強調）　／　〜たという（他者情報）", cat:"form"},
+
+/* ── 50. 現在 ──────────────────────── */
+{part:1,id:"50",
+ s:"昨年4月1日<span class='hl'>現在</span>における人口は過去最低となった。<em>(18-7)</em>",
+ t:"截至去年4月1日的统计，人口数量创下历史新低。",
+ s2:"本調査は今年3月31日<span class='hl'>現在</span>のデータに基づいています。",
+ t2:"本调查以截至今年3月31日的数据为依据。",
+ pt:"時間＋現在", usage:"具体時間 ＋ 現在（における）",
+ mean:"截至…（时点）", nuance:"接具体时间点，表示「截至某时点的情况」；对应英语「as of」；多用于统计数据、报告、公告等正式文体；与「〜時点において」同义但更简洁。",
+ related:"〜時点で ／ において（正式）　／　as of（英語対応）", cat:"form"}
+];
+
+/* ===== PART 2 ===== */
+const DATA2 = [
+["51.1","今日は朝から胃の調子が悪い。夜中にラーメンなんか<span class='hl'>食べるんじゃなかった</span> (17-12)","V原+んじゃなかった","本不该... (后悔已做某事)","今天从早上起胃就不舒服，真不该半夜去吃什么拉面。","あんな人を信じる<span class='hl'>んじゃなかった</span>と、今になって後悔している。","都这时候了，还在后悔自己当初不该相信那种人。"],
+  ["51.2","こんなに天気が良くなるなら、レインコートなんて<span class='hl'>着てくるんじゃなかった</span> (19-12)","V原+んじゃなかった","本不该... (后悔已做某事)","要是早知道天气会变得这么好，就不该穿雨衣过来的。","",""],
+  ["52","今まで欲しいと<span class='hl'>思いつつ買えずにいた</span>ソファを買うことにした。(18-7)","Vます+つつ / vずにいる","尽管...但是 / 一直处于未做状态","我决定买下那张虽然一直心动、却始终没能入手的沙发。","健康に悪いと知り<span class='hl'>つつも</span>、ついつい夜更かしをしてしまう。","明明知道对身体不好，却还是忍不住熬夜。"],
+  ["53.1","抜かずに<span class='hl'>済む</span>ものならそうしたいが、もうほかに方法がないらしい。(15-12)","動ないで済む/ずに済む","不用做前项就能解决","如果能不拔牙就解决当然最好，但似乎已经没有其他办法了。","早めに連絡してくれたおかげで、わざわざ出向か<span class='hl'>ずに済んだ</span>。","多亏你提早联系，省得我专门跑一趟了。"],
+  ["53.2","これだけたくさんあれば、当分お米は<span class='hl'>買わなくて済み</span>そうだね。(14-12)","動なくて済む","不用做前项就能解决","有这么多的话，暂时应该不用买米了呢。","",""],
+  ["54","主人公が<span class='hl'>見えざる</span>敵におびえる場面は圧巻だった。(12-7)","V未然形+ざる+名詞","不...的 (古语残留)","主人公被看不见的敌人所惊吓的那场戏，是全剧最震撼的高潮。","<span class='hl'>語るべからざる</span>秘密を胸に抱えたまま、彼は旅立った。","他将一个不可言说的秘密埋于心底，就此踏上了旅途。"],
+  ["55.1","主人公と恋人が、親に無理やり別れ<span class='hl'>させられそうになる</span>話しなんだ (12-7)","动ます形+そうになる","眼看就要... / 差点儿就...","讲的是主人公和恋人差点被父母强行拆散的故事。","急ぎすぎて、大事な書類を忘れてき<span class='hl'>そうになった</span>。","太过着急，险些把重要文件忘在家里。"],
+  ["55.2","一度座ったら立ち上がれ<span class='hl'>そうにない</span>ぐらい疲れていた。(22-12)","动ます形+そうにない","看起来不像能... / 难以...","累到了感觉只要一坐下，就再也站不起来的程度。","",""],
+  ["56.1","幼稚園の先生をしていた<span class='hl'>だけあって</span>、童話をたくさん知っている。(15-12)","连体形+だけあって","不愧是...","不愧是曾当过幼儿园老师，童话故事知道得特别多。","さすがプロの料理人<span class='hl'>だけあって</span>、包丁さばきが全然違う。","不愧是职业厨师，刀工完全不一样。"],
+  ["56.2","料理が上手な森さんが勧める<span class='hl'>だけあって</span>、とても使いやすい。(23-12)","连体形+だけあって","不愧是...","不愧是厨艺精湛的森先生推荐的，确实非常好用。","",""],
+  ["56.3","魚屋も経営している<span class='hl'>だけあって</span>魚料理がおいしいと評判だ。(10-7)","连体形+だけあって","不愧是...","不愧是店主也经营着鱼店，鱼料理美味是出了名的。","",""],
+  ["56.4","さすが日本有数の水量を誇る<span class='hl'>だけあって</span>、なかなか見事な滝だった。(18-12)","连体形+だけあって","不愧是...","不愧是以拥有日本数一数二的水量而自豪的瀑布，确实气势磅礴。","",""],
+  ["56b","どうせ当たらないんだから、買う<span class='hl'>だけ</span>無駄だったよ (24-12)","动词原形+だけ","徒劳 / 相应的无意义","反正也中不了奖，买了也只是白费。","あの人に頼む<span class='hl'>だけ</span>無駄だよ。どうせ断られるに決まってる。","去拜托那个人只是徒劳，肯定会被拒绝的。"],
+  ["57.1","野菜不足になりがちな<span class='hl'>だけに</span>ありがたい。(20-12)","连体形+だけに","正因为... (更显出某程度)","正因为一个人住容易蔬菜摄入不足，（收到这份礼物）才格外感激。","長年連れ添った夫婦<span class='hl'>だけに</span>、言葉にしなくても気持ちが通じ合う。","正因为是相伴多年的夫妻，不需要言语，心意也能相通。"],
+  ["57.2","ほかの俳優については文句のつけようがない<span class='hl'>だけに</span>、実にもったいない。","连体形+だけに","正因为... (更显出某种遗憾等)","正因为其他演员的表现都无懈可击，（主角这一处不足）才更显得可惜。","",""],
+  ["58","夏休みに水族館に行ったら、時期が<span class='hl'>時期だけに</span>親子連れで混雑していた。(13-12)","名Aが名Aだけに","正因为处于特殊的... (时期、场所等)","暑假去水族馆，正因为是这种特殊时期，到处都是带孩子的家庭，非常拥挤。","場所が<span class='hl'>場所だけに</span>、大声で話すわけにはいかない。","正因为是这种场合，没法大声说话。"],
+  ["59.1","ブラウス1枚選ぶ<span class='hl'>だけのことなのに</span>4時間もかかるとは全く呆れてしまった。(14-7)","连体形+だけのことだ","仅仅是...而已","明明只是挑一件衬衫而已，竟然花了四个小时，真是无奈。","謝れば済む<span class='hl'>だけのことなのに</span>、なぜそれができないのか。","明明道个歉就能解决，为什么偏偏做不到呢。"],
+  ["59.2","単に実力が足りなかった<span class='hl'>だけのことだ</span>とコメントしている。(24-7)","连体形+だけのことだ","仅仅是...而已","评论称，不过是实力不足而已。","",""],
+  ["59.3","この書類を預けてくればいい<span class='hl'>だけのことだから</span>、しなくていいよ。(11-12)","连体形+だけのことだ","仅仅是...而已","只需要把这份文件送过去就行了，不用专门联系的。","",""],
+  ["60","上司としては、見なかった<span class='hl'>ことにして</span>ほうっておくわけにもいかず注意することにした (18-12)","动词た形+ことにして","当作... (与事实不符的处理)","作为上司，不能假装没看见而置之不理，所以决定出言提醒。","過去のことは知らなかった<span class='hl'>ことにして</span>、前だけを向いて生きていこう。","就当不知道过去那些事，只往前看，好好活下去吧。"],
+  ["61","誰にも何も言われない<span class='hl'>のをいいことに</span>、だらしない生活をするようになってしまった。(18-7)","连体形+のをいいことに","利用...作为借口/时机 (做不好的事)","趁着没人管，渐渐过起了散漫放纵的生活。","親がいない<span class='hl'>のをいいことに</span>、子供たちは夜遅くまでゲームをしていた。","趁父母不在，孩子们玩游戏玩到深夜。"],
+  ["62.1","高性能のパソコンを<span class='hl'>買ったはいいが</span>、全く使いこなせていない。(23-12)","动词简体直接+は(古语残留)","虽然...但是...","高性能电脑买倒是买了，却完全不会用。","留学<span class='hl'>したはいいが</span>、言葉の壁に思った以上に苦労している。","留学是去了，但语言障碍比想象中难克服。"],
+  ["62.2","デザイン画を「<span class='hl'>描いては直す</span>」を繰り返すこと数十回やっと納得のいくものができた。(17-7)","动1ては动2","动作的反复","设计稿在「画了改、改了再画」的循环中重复了数十次，终于做出了满意的作品。","",""],
+  ["63","相手の厳しい攻撃に<span class='hl'>耐えぬいた末に</span>、見事勝利を収めた。(17-7)","動ます形+ぬく / vた末に","坚持到底 / 最终...","在坚持忍耐住对方猛烈攻势之后，最终取得了漂亮的胜利。","何年も迷い続けた<span class='hl'>末に</span>、彼はようやく進む道を決めた。","在迷茫徘徊了多年之后，他终于下定决心走上了自己的路。"],
+  ["64","あれこれ質問に答え<span class='hl'>させられたあげく</span>、対応できないと言われた。(11-7)","Vたあげく","在...之后 (通常是不好的结果)","被要求回答了一大堆问题，最终却被告知无法处理。","長時間議論した<span class='hl'>あげく</span>、結局結論が出ないまま会議が終わった。","漫长讨论了半天，结果会议还是在没有结论的情况下结束了。"],
+  ["65","しまいには大雨に降られてずぶぬれになる<span class='hl'>始末だった</span> (24-7)","始末だ","沦落到...的地步","最后竟然还遭了大雨，被淋成了落汤鸡。","遅刻した上に忘れ物もして、上司に怒られる<span class='hl'>始末だった</span>。","既迟到又忘带东西，最后落得被上司训了一顿的下场。"],
+  ["66","私は仕事で大阪に行った<span class='hl'>ついでに</span>一度会って、それっきりだから10年ぶりになるかな。(13-12)","简体+ついでに","顺便","趁工作去大阪的机会见了一面，那之后就再没见了，掐指一算大概有十年了吧。","図書館に行く<span class='hl'>ついでに</span>、頼まれていた本を返してきた。","趁去图书馆的机会，顺手把托我还的书还了。"],
+  ["67.1","優良企業の条件の一つと<span class='hl'>なりつつある</span>ようだ。(10-12)","动词ます形+つつある","正在... (持续变化中)","这似乎正在逐渐成为优良企业的条件之一。","テレワークは今や多くの企業で標準的な働き方と<span class='hl'>なりつつある</span>。","远程办公如今正在许多企业中逐渐成为标准工作方式。"],
+  ["67.2","将来の水不足への関心は急激に<span class='hl'>高まりつつある</span> (17-12)","动词ます形+つつある","正在... (持续变化中)","对未来水资源短缺问题的关注正在急剧上升。","",""],
+  ["68.1","一日では<span class='hl'>見きれない</span>ほどの作品が展示されていた。(24-12)","Vます+切れない","做不完 / 做不到底","展出的作品多到一天根本看不完。","お世話になった方々への感謝は、言葉では言い<span class='hl'>表しきれない</span>。","对那些关照过我的人的感激之情，用语言无法完全表达。"],
+  ["68.2","両親にはどんなに<span class='hl'>感謝してもしきれない</span> (21-12)","Vます+切れない","极其... / 无法做尽","对父母的感激之情，无论如何都表达不尽。","",""],
+  ["69","ズボンのポケットに<span class='hl'>入れっぱなし</span>だった (22-12)","動詞ます形+っぱなし","放置不管 / 一直处于某种状态","原来一直放在裤子口袋里，就这样搁着没管。","電気を付け<span class='hl'>っぱなし</span>で外出すると、防犯上よくないこともある。","开着灯出门，有时从安全角度来说也不太好。"],
+  ["70","そんなに絶対<span class='hl'>読みきれっこない</span>と思ったが、全部読んで返したらしい。(15-7)","動詞ます形+っこない","绝不可能...","我以为那么多绝对不可能读完，但她好像全都读完还回去了。","今からでは試験に間に合い<span class='hl'>っこない</span>よ。もっと早く準備すればよかったのに。","从现在开始根本来不及考试的，早该早点准备的。"],
+  ["71","ここを訪れるだけで海外を旅行した<span class='hl'>つもりになれる</span>(23-7)","動た+つもり","当作 / 权当...","仅仅是来这里一趟，就能产生身处海外旅行的感觉。","目を閉じて音楽を聴くだけで、遠い国を旅している<span class='hl'>つもりになれる</span>。","只是闭上眼睛听音乐，就能让人感觉像是在遥远的国度旅行。"],
+  ["72.1","きれいにした<span class='hl'>つもりだったが</span>まだ汚いと言われた。(16-7)","動た+つもりでも","自以为...其实不然","自以为已经打扫干净了，却还是被说脏。","十分に説明した<span class='hl'>つもりだったが</span>、相手には全く伝わっていなかった。","以为自己解释得够清楚了，对方却完全没有理解。"],
+  ["72.2","きちんと手を洗った<span class='hl'>つもりでも</span>、汚れが残っていることも多いのです。(17-12)","動た+つもりでも","即使自认为...其实...","即使自认为洗得很干净，指缝等处往往也还是会残留污垢。","",""],
+  ["72.3","新入生が話しやすいようにした<span class='hl'>つもりが</span>逆に緊張させてしまったようだ。(17-7)","動た+つもりが","本打算...结果却...","本想让新生容易开口，结果反而让他们更紧张了。","",""],
+  ["72.4","詳しく知っている<span class='hl'>つもりの</span>私でもあんな虫は見たことがなかった。(12-12)","連体形+つもりの","自认为...","即便是自认为了解颇深的我，也从没见过那种虫子。","",""],
+  ["73.1","どのような批判を<span class='hl'>浴びようとも</span>、自らの考えを最後まで貫くべきだ (14-7)","意志形よう+とも/と","无论...都...","无论遭受怎样的批判，都应当将自己的想法贯彻到底。","どんな困難が待ち受けていようとも、諦めずに挑戦し続けるつもりだ。","无论前方等待着怎样的困难，我都打算不放弃，持续挑战。"],
+  ["73.2","どんな反論を<span class='hl'>しようと</span>自由だが、押し付けるのはよくない。(16-7)","意志形よう+と","无论...都...","无论提出怎样的反驳都是自由的，但强加给别人则不妥。","",""],
+  ["73.3","誰に何と<span class='hl'>言われようとも</span>自分がこれだと思える道を信じて進みたい。(22-12)","意志形よう+とも","无论...都...","无论别人怎么说，我都想相信并走在自己认准的道路上。","",""],
+  ["73.4","どんな悪人<span class='hl'>であろうと</span>どこかに良心は残っているはずだ。(12-7)","名+であろうと","无论是...都...","无论是多么大的恶人，内心深处应该都还留有一丝良知。","",""],
+  ["74","たばこの値段が<span class='hl'>上がろうと下がろうと</span>どうでもいいことだ。(12-7)","意志形ようと～意志形ようと","无论...还是... (结果相同)","香烟价格无论涨还是跌，对我来说都无所谓。","賛成しようとしまいと、この計画は予定通り進める。","不管赞成还是反对，这个计划将按原定计划推进。"],
+  ["75","<span class='hl'>雨だろうと雪だろうと</span>毎日楽しそうに自転車で通勤してくる。(21-7)","名だろうと～名だろうと","无论是...还是...","无论下雨还是下雪，他每天都骑着自行车，看起来很开心地来上班。","平日だろうと休日だろうと、彼は毎朝6時に起きて走っている。","无论工作日还是休息日，他每天早上六点起来跑步。"],
+  ["76","山田氏は「方法は<span class='hl'>どうあれ</span>、現状を打開する必要がある」と説く。(21-12)","名は+どうあれ/どうであれ","不管...如何","山田先生主张：不管用什么方法，都有必要打破现状。","結果はどうあれ、全力を尽くしたことに悔いはない。","不管结果如何，已经竭尽全力，没有遗憾。"],
+  ["77.1","話題の本だから読んでみようかぐらいの気持ちで<span class='hl'>しかなかった</span>が、夢中になった。(13-12)","名+でしかない","仅仅是...而已","不过是随手拿起热门书读读的随意心态，结果却读得入了迷。","彼の反省の言葉も、今となっては言い訳<span class='hl'>でしかない</span>。","他的道歉之词，到了现在也不过是借口而已。"],
+  ["77.2","実はそれが世界のほんの小さな一部分<span class='hl'>でしかない</span>ことに気付いていなかった","名+でしかない","仅仅是...而已","竟然没有意识到，那其实只不过是世界极小的一部分。","",""],
+  ["78.1","クレジットカードの番号等、他人に<span class='hl'>知られては</span>困る情報は書かないほうがいい。(16-12)","动ては (条件句)","如果...的话 (不好结果)","像信用卡号这类一旦被他人知晓就麻烦的信息，最好不要写进去。","大切な資料を間違えて送っては大変なので、送信前に必ず確認する。","要是把重要资料发错了就麻烦了，所以发送前一定要确认。"],
+  ["78.2","海の生態系に大きな影響が<span class='hl'>出てからでは</span>遅い。早急な対策が求められる。(15-7)","Vてからでは","如果...之后就 (太迟了)","等到海洋生态系统出现重大影响再行动就太迟了，需要尽快采取对策。","",""],
+  ["78.3","美術館の絵を全部見ようと思ったら、半日<span class='hl'>では</span>足りないと思います。(10-7)","名+では","如果...的话","如果打算把美术馆的画全看完，半天恐怕是不够的。","",""],
+  ["79.1","デザイン画を「<span class='hl'>描いては直す</span>」を繰り返すこと数十回やっと納得のいくものができた。(17-7)","动1ては动2","动作反复","设计稿在「画了又改、改了再画」的反复中循环了数十次，终于做出了满意的作品。","彼女は何度も原稿を書いては捨て、書いては捨てを繰り返した。","她一次又一次地写了稿子又扔掉，如此反反复复。"],
+  ["79.2","つらいときに<span class='hl'>読み返しては</span>元気をもらっている。(23-12)","动1ては动2","动作反复","每当心情低落时就会重读一遍，从中汲取力量。","",""],
+  ["80","親の経済状況によって、子どもの教育機会が奪われることが<span class='hl'>あってはならない</span> (24-12)","てはならない","不可以 / 禁止","绝不允许因父母的经济状况而剥夺孩子的受教育机会。","いかなる理由があろうとも、人を傷つけることがあってはならない。","无论有任何理由，都绝不允许伤害他人。"],
+  ["81","アルバイトを終えて帰ってきたが、<span class='hl'>のんびりしてはいられない</span>。(22-12)","てはいられない","不能一直是某种状态","打工回来了，但可没法一直悠闲着。","締め切りが明日に迫っているのに、遊んではいられない。","截止日期就在明天，哪有心思玩。"],
+  ["82","大事な場面でのミスが<span class='hl'>悔やまれてならない</span> (14-12)","动てならない","极其... / 得不得了","在关键时刻犯的那个失误，让我后悔得不行。","故郷を離れて何年も経つのに、母のことが懐かしくてならない。","离开故乡已经多年，却依然无比思念母亲。"],
+  ["83","連休中どこにも出かけず、<span class='hl'>寝てばかりいた</span>せいか、体がだるい。(23-12)","動てばかりいる","净... / 光...","连休期间哪儿也没去，净顾着睡觉，也许因为这样，身体一直觉得沉重无力。","文句を言ってばかりいないで、自分で行動してみたらどうですか。","不要光发牢骚，自己去行动一下怎么样。"],
+  ["81b","落ち込んで<span class='hl'>ばかりいても始まらない</span>と思い、また練習をやることにした。(15-12)","動ても始まらない","也无济于事","我觉得光在那里情绪低落也于事无补，于是决定重新投入练习。","後悔してばかりいても始まらない。これからどうするかを考えよう。","光后悔也无济于事，想想接下来该怎么做吧。"],
+  ["82b.1","小学生は、高校レベルの数学の問題をすらすらと解いて<span class='hl'>みせた</span>。(24-12)","動てみせる","展示给...看","那个小学生流畅地解出了高中水平的数学题，展示给大家看。","批判されても、必ず結果を出してみせると彼は言い切った。","即使受到批评，他也斩钉截铁地说一定会拿出成果来。"],
+  ["82b.2","今度は絶対おいしく<span class='hl'>作ってみせる</span>。(16-7)","動てみせる","表现决心 (一定要...)","下次我一定要做出非常好吃的料理来。","",""],
+  ["83b","できるもんなら捕まえて<span class='hl'>ごらん</span>というようなあの憎らしい表情がかわいい (13-7)","てごらん","试着做 / 做看 (祈使)","它那副仿佛在说「有本事你就来抓我啊」的可恶表情，真是太可爱了。","難しく考えないで、まず書いてごらん。思ったより書けるよ。","不要想得太难，先试着写写看。你会发现比想象中写得出来的。"],
+  ["84.1","私を仲間だと<span class='hl'>でも</span>思っていたのだろうか。","(助词)+でも","之类 / 也许是...","（那只猫）难道是把我当作同伴之类的了吗？","疲れたらコーヒーでも飲みに行こうよ。","累了的话，要不要去喝杯咖啡什么的？"],
+  ["84.2","万が一、<span class='hl'>刺されでもしたら</span>大変でしょ。","(助词)+でも","哪怕是...也 (表假设)","万一被蜇了什么的，那可就麻烦了吧？","",""],
+  ["85","車両が公開される<span class='hl'>とあっては</span>、見に行かないわけにはいかない。(13-12)","动原,名+とあっては","如果是...的话 (后续必然行为)","既然要公开新型车辆，作为铁道迷的我，不可能不去现场看看。","憧れのアーティストが来日するとあっては、チケットを取らないわけにはいかない。","既然仰慕的艺术家要来日本，就不可能不去抢票。"],
+  ["86","講演会が無料<span class='hl'>とあって</span>、多くのファンが詰めかけた (11-7)","动简体,名+とあって","因为... (书面语)","因为讲座免费，大批粉丝蜂拥而至。","限定品の発売とあって、開店前から長蛇の列ができていた。","因为是限定商品开售，开门前就已经排起了长龙。"],
+  ["87","かつてこの地域一帯は海だった<span class='hl'>という</span> (24-12)","简体+という","听说 / 据说","据说这一带以前曾是一片海洋。","この神社は千年以上の歴史を持つという。","据说这座神社有着超过一千年的历史。"],
+  ["88.1","テレビで紹介された<span class='hl'>とかで</span>毎日店の前に長い行列ができている。(19-7)","简体+とか","听说 (不确定的传闻)","听说是上了电视的缘故，店门口每天都排着长队。","新しいカフェができたとかで、若い人が次々と訪れている。","听说是开了家新咖啡店，年轻人纷至沓来。"],
+  ["88.2","そんなことどうだってかまわない<span class='hl'>とか</span>本心とは違うことを言ってしまう。(16-7)","简体+とか","说什么...之类","在朋友面前，总会违心地说出「那种事无所谓」之类的话。","",""],
+  ["89.1","強引に話を進められて、<span class='hl'>危うく</span>入会させられる<span class='hl'>ところだった</span>。(19-7)","危うく...Vるところだった","差点儿就...","被对方强行推进话题，差点儿就被迫入会了。","一瞬よそ見をして、危うく前の車に追突するところだった。","一瞬走神，差点追上前面的车。"],
+  ["89.2","教えてもらわなかったら、<span class='hl'>見逃すところだった</span> (18-12)","Vるところだった","差点儿就...","要不是你告诉我，差点儿就错过了。","",""],
+  ["90.1","強風と寒さで、夜景を楽しむ<span class='hl'>どころではなかった</span> (20-12)","Vる・N+どころではない","不是...的时候 / 哪能...","寒风刺骨，根本没有心思欣赏夜景。","仕事が山積みで、今は休暇どころではない。","工作堆积如山，现在哪有心思休假。"],
+  ["90.2","仕事が忙しくて、今年は旅行<span class='hl'>どころではない</span> (21-12)","Vる・N+どころではない","不是...的时候 / 哪能...","工作太忙了，今年哪儿有心思去旅行。","",""],
+  ["91.1","「御社で」と<span class='hl'>言うべきところを</span>、誤って「弊社で」と言ってしまった。(19-12)","AところをB","在...的时候 (发生意外干扰)","本该说「贵公司」，却误说成了「本公司」。","お忙しいところをわざわざお越しいただき、誠にありがとうございます。","百忙之中专程前来，诚惶诚恐，感谢至极。"],
+  ["91.2","わなにかかって苦しんでいる<span class='hl'>ところを助けられた</span>鶴が恩返しをするお話です。(18-12)","AところをB","在...的时候 (发生意外)","这是一个讲述落入陷阱、正痛苦挣扎时被救下的仙鹤前来报恩的故事。","",""],
+  ["92.1","毎日使っている<span class='hl'>ところを見ると</span>気に入ってくれているのかもしれない。(13-7)","ところを見ると","从...来看 (判断依据)","看他每天都在用，也许是真的喜欢了。","まだ電気がついているところを見ると、まだ起きているのだろう。","从灯还亮着来看，应该还没睡吧。"],
+  ["92.2","表情が明るい<span class='hl'>ところを見ると</span>、どうやらうまくいったようだ。(19-7)","ところを見ると","从...来看 (判断依据)","看他表情轻松，看来事情进展顺利。","",""],
+  ["93.1","意識調査を行った<span class='hl'>ところ</span>、多くの人が運動不足を感じていることがわかった。(22-12)","~たところ","在...之后 (发现意外事实)","进行意识调查后发现，很多人都感到自己运动不足。","試しに新しいルートで通勤したところ、思ったより時間が短縮できた。","试着走了新路线通勤，发现比预想的省时间。"],
+  ["93.2","荷造りができずにいた<span class='hl'>ところ</span>荷造りを全部やってくれるサービスがあると教えてくれた。(23-7)","~たところ","在...的时候 (得知意外情况)","正为没法打包行李发愁时，朋友告诉我有一种帮忙全权打包的服务。","",""],
+  ["94.1","中古なら高くても4、5万円<span class='hl'>といったところだ</span> (16-7)","时间,数量词+といったところだ","最多也就...左右的程度","如果是二手货，贵的话也就四五万日元左右吧。","毎日の練習時間は、せいぜい1時間といったところだ。","每天的练习时间，顶多也就一个小时左右。"],
+  ["94.2","頂上まで、2時間半<span class='hl'>といったところだ</span>","时间,数量词+といったところだ","最多也就...左右的程度","到山顶大概需要两个半小时左右。","",""],
+  ["95.1","突然の解雇を不当<span class='hl'>として</span>解雇取り消しを同社に求める訴えを起こした。(2010-7)","V普・名+として","视为 / 认为","以突然解雇不当为由，向该公司提起了要求撤回解雇的诉讼。","当局はその行為を違法として、捜査を開始した。","当局认定该行为违法，启动了调查。"],
+  ["95.2","クレーン車が電線に接触したのが原因<span class='hl'>とする</span> (17-12)","V普・名+とする","视为 / 认为","（相关方）认定起重机碰触电线是事故原因。","",""],
+  ["95.3","不正に現金を引き出そうとした<span class='hl'>として</span>35歳の男が逮捕された (12-7)","V普・名+として","视为 / 认为","一名35岁的男子以涉嫌非法取现为由被捕。","",""],
+  ["95.4","政府は増税を避けようのないもの<span class='hl'>として</span>、自動車税の引き上げを主張する (11-12)","V普・名+とする","视为 / 认为","政府将增税视为不可避免之事，主张上调汽车税。","",""],
+  ["96.1","次回、改めて検討すること<span class='hl'>と致します</span> (2011-12)","V原+と致す","决定... (正式场合)","下次将重新进行讨论。","それでは、以上をもちまして本日の会議を終了すると致します。","那么，本次会议到此结束。"],
+  ["96.2","残りはあした<span class='hl'>やるとするか</span> (2013-7)","V原+とする","那就...吧 (非主观决定)","那剩下的明天再搞吧。","もう遅いし、今日はここで終わりにするか。","已经不早了，今天就到这里结束吧。"],
+  ["97.1","この公園は週末<span class='hl'>ともなれば</span>、人でいっぱいだ。(16-7)","名词+ともなれば/ともなると","一到...的时候就...","这个公园一到周末就人满为患。","年末ともなれば、どのスーパーも買い物客でにぎわう。","一到年底，每家超市都人声鼎沸。"],
+  ["97.2","家庭を犠牲にしてまで<span class='hl'>となると</span>それはちょっと問題です。(2011-7)","名词+となると","如果到了...的地步话","如果到了要牺牲家庭的地步，那确实有些问题了。","",""],
+  ["98","石川さんでない<span class='hl'>とすれば</span>、誰なのだろう。(17-7)","小句简体+とすれば","如果...的话 (假定)","如果不是石川先生，那会是谁呢？","彼が本当のことを言っているとすれば、事件の真相はまったく別にあることになる。","如果他说的是真话，那么事件的真相就完全在别处了。"],
+  ["99","澄んだ青空と<span class='hl'>相まって</span>、なんとも美しかった。(22-7)","名+と相まって","与...相辅相成/结合","与澄澈的蓝天交相辉映，美得无以言表。","彼女の実力に加え、努力と運も相まって、今回の優勝を果たした。","她的实力加上努力与运气相辅相成，成就了这次的夺冠。"],
+  ["100","便利さ<span class='hl'>と引きかえに</span>失ったものも少なくないのではないか (18-7)","名と引きかえに","作为...的代价 / 交换","我们在获取便利的同时，失去的东西恐怕也不少吧？","成功と引きかえに、彼は大切な人との時間を失ってしまった。","以成功为代价，他失去了与重要之人共处的时光。"]
+];
+
+/* ===== PART 3 ===== */
+const DATA3 = [
+["101","兄が背が高い<span class='hl'>のに引き換え</span>、弟は背が低い。","名+に引き換え","与...相反","与哥哥高大的身材相反，弟弟长得很矮。","去年の好況<span class='hl'>に引き換え</span>、今年は業績が大幅に落ち込んでいる。","与去年的景气形势相反，今年的业绩大幅下滑。"],
+  ["102","自然に囲まれたのどかな所である<span class='hl'>と言えば聞こえはいいが</span>要するに田んぼしかない田舎町だ。(18-7)","动/名/形+と言えば","一提到... (虽然好听但是...)","说好听点是自然环绕的宁静之地，说到底不过是个除了田地什么都没有的农村小镇。","一流企業<span class='hl'>と言えば聞こえはいいが</span>、実態は激務で離職率が高い。","说是一流企业好听，但实际上工作繁重、离职率很高。"],
+  ["103","自分の案が採用された時の<span class='hl'>うれしさといったらない</span>。(13-12)","动る/形/名+といったらない","别提有多... / 难以形容","自己的方案被采用时的那种喜悦，真是难以言表。","久しぶりに会えた時の娘の笑顔<span class='hl'>といったらない</span>。","久别重逢时女儿那张笑脸，别提有多可爱了。"],
+  ["104","ABC研究所の研究施設は、日本一<span class='hl'>といっても過言ではない</span>だろう。(14-7)","といっても過言ではない","即使说...也不为过","ABC研究所的研究设施，即便说是日本第一也不为过。","彼は現代を代表するピアニスト<span class='hl'>といっても過言ではない</span>。","说他是代表现代的钢琴家，也绝不为过。"],
+  ["105","それによって、本当に教育の質が向上している<span class='hl'>と言えるだろうか</span>。(15-12)","と言えるだろうか","真的能说是...吗？ (反问)","通过那个，真的能说教育质量提高了吗？","テストの点数だけで、本当に学力が上がったと<span class='hl'>言えるだろうか</span>。","光凭考试分数，真的能说学力提高了吗？"],
+  ["106","見ているだけでほっとする<span class='hl'>といいましょうか</span>、そんな温かい雰囲気があって、好きなんです。(12-12)","～といいましょうか","该怎么说呢 / 就这么说吧","仅仅看着就让人感到安心——该怎么说呢，有种温馨的氛围，我很喜欢。","なんだか時間がゆっくり流れているといいましょうか、そういう落ち着いた空間なんです。","怎么说呢，感觉时光在这里流淌得特别缓慢，是那种令人心静的空间。"],
+  ["107","この島では、春になると、<span class='hl'>花という花</span>が一斉に咲きます。(14-12)","名+という+同一名","所有的... / 凡是...","在这座岛上，一到春天，所有的花都会一齐绽放。","この映画祭には、映画<span class='hl'>という映画</span>のファンが世界中から集まってくる。","这个电影节吸引了世界各地所有爱电影的影迷前来。"],
+  ["108.1","労働条件の改善<span class='hl'>なくして</span>何が業績向上だ。","名+なくして","如果没有... (就不能...)","没有改善劳动条件，谈什么业绩提升？","信頼<span class='hl'>なくして</span>、良好なチームワークは生まれない。","没有信任，就不可能产生良好的团队协作。"],
+  ["108.2","それ<span class='hl'>なくして</span>会社の成長など望みようもない (14-12)","名+なくして","如果没有... (就不能...)","没有那个，公司的成长也就无从谈起。","",""],
+  ["109","存在が知られない<span class='hl'>ことには</span>売れるも売れないもない。(24-12)","～ないことには...ない","如果不...就不...","如果（产品/服务的）存在不被人知晓，就根本谈不上卖得动卖不动。","実際にやってみない<span class='hl'>ことには</span>、うまくいくかどうかわからない。","不亲自试试，就不知道能不能行。"],
+  ["110.1","少しきついが、Mサイズも<span class='hl'>着られなくはなかった</span> (14-12)","动词なくはない / 形词干+くなくはない","也不是不... / 不是不能...","虽然有点紧，M码也不是穿不上。","値段は高いが、買え<span class='hl'>なくはない</span>。","价格是贵，但也不是买不起。"],
+  ["110.2","2キロほどなので、歩こうとして<span class='hl'>歩けなくもない</span> (23-7)","动词能态+なくもない","也不是不能...","也就两公里左右，想走的话也不是不能走。","",""],
+  ["111","構成にはまだ少し問題がある気が<span class='hl'>しないでもない</span>が、内容はよくなった。","ないでもない","也不是不... / 并非不...","总觉得结构上还是有点问题，但内容确实好多了。","彼の言い分にも一理ある気が<span class='hl'>しないでもない</span>。","他说的话，也并非全无道理。"],
+  ["112","大変な仕事ですが、<span class='hl'>やってやれないことはない</span>と思っています (21-7)","ないことはない","也不是不能... (表可能性)","虽然是很辛苦的工作，但我认为也不是干不了。","時間さえあれば、終わら<span class='hl'>ないことはない</span>。","只要有时间，也不是完不成的。"],
+  ["113.1","夏の海辺の町<span class='hl'>ならではの</span>新鮮な魚料理が楽しめます。(18-12)","名词+ならではの","只有...才有的 / 独有的","可以享受到只有海边城镇才有的新鲜鱼类料理。","手作り<span class='hl'>ならではの</span>温かみが感じられる作品だ。","这是一件能感受到手工作品独有温度的作品。"],
+  ["113.2","老舗旅館<span class='hl'>ならではの</span>細やかな心遣いが感じられる。(20-12)","名词+ならではの","只有...才有的 / 独有的","能感受到只有老字号旅馆才有的细致入微的体贴。","",""],
+  ["114","プロの写真家<span class='hl'>ならまだしも</span>、普通の人間には使いこなせないだろう。(21-7)","ならまだしも","如果...还行 (但现状不可取)","如果是职业摄影师还另当别论，普通人恐怕没法熟练使用这种相机。","冗談<span class='hl'>ならまだしも</span>、本気でそう思っているなら困る。","如果是开玩笑还好，要是认真这么想那就令人困扰了。"],
+  ["115.1","息子はサッカーの練習でよほど疲れていたのか、家に<span class='hl'>帰るなり</span>寝てしまった。(24-12)","动词辞书形+なり","刚一...就...","儿子大概是踢球练累了，一回到家就睡着了。","彼女はドアを開ける<span class='hl'>なり</span>、「大変なことになった！」と叫んだ。","她一打开门，就大叫了一声「出大事了！」。"],
+  ["115.2","ステージに歌手が登場<span class='hl'>するなり</span>歓声が上がった。(21-12)","动词辞书形+なり","刚一...就...","歌手刚一登台，台下就响起了欢呼声。","",""],
+  ["116","A社が開発したものには遠く及ばないにしろ、<span class='hl'>それなりに</span>効率よく走れるものができた。(17-7)","Aなりに / それなりに","与A相应的 / 还是有一定程度的","虽然远不及A公司开发的产品，但也做出了效率还算不错的成品。","忙しいながらも、<span class='hl'>それなりに</span>充実した日々を過ごしている。","虽然忙碌，但也过着属于自己的充实日子。"],
+  ["117","車から出ようとした<span class='hl'>とたんに</span>、大粒の雨が降ってきた。(19-12)","Vたとたんに","刚一...就...","正要从车里出来，大雨就落了下来。","電気を消した<span class='hl'>とたんに</span>、部屋の中で何かが動く気配がした。","刚一关灯，就感觉房间里有什么东西在动。"],
+  ["118.1","謝ってきても許してやるもんか<span class='hl'>なんて</span>気持ちもあった。(15-12)","なんて+名词","之类的 (带有情感色彩)","当时也有过「就算他来道歉我也绝不原谅」之类的心情。","自分にそんな才能がある<span class='hl'>なんて</span>、考えたこともなかった。","自己居然有这样的才能，连想都没想过。"],
+  ["118.2","職場まで歩いて数分<span class='hl'>なんて</span>人は本当にうらやましい。(13-7)","なんて+名词","像...这样的人","步行几分钟就能到公司这种人真是太令人羡慕了。","",""],
+  ["119","やりたいです。でも、私<span class='hl'>なんか</span>でいいんですか (24-12)","なんか","之流 / 我这样的人 (谦逊/轻蔑)","我想做。但是，我这样的人真的可以吗？","あなた<span class='hl'>なんか</span>に私の気持ちはわからない。","你这种人根本不会理解我的心情。"],
+  ["120","会議や外出でほとんど席にいないので、<span class='hl'>聞こうにも聞けない</span>。(18-12)","动词意志形ようにも+动词可能否定","即便想...也做不到 (物理原因)","（前辈）几乎总是在开会或外出不在座位上，想问也问不了。","騒音がひどくて、<span class='hl'>聞こうにも聞こえない</span>。","噪音太大，想听也听不见。"],
+  ["121","スタッフ不足から <span class='hl'>やめるにやめられず</span>困っている (12-12)","动るに+动られない","想...也做不了 (心理原因)","因为人手不足，想辞也辞不了，非常苦恼。","気になって<span class='hl'>忘れるに忘れられない</span>出来事があった。","有件事让我挂心，想忘也忘不掉。"],
+  ["122.1","彼はわずか27歳<span class='hl'>にして</span>市長となった。","名+にして","虽然...但是 (即便在...也)","他年仅27岁便成为了市长。","彼女はデビュー作<span class='hl'>にして</span>すでに高い評価を受けた。","她的处女作便已获得了很高的评价。"],
+  ["122.2","6枚目<span class='hl'>にして</span>最後となるCDを発売した。","名+にして","既是...也是 (在此次达到...)","发售了第6张、也是最后一张CD。","",""],
+  ["123","心理学に精通した専門家<span class='hl'>にして初めて</span>書けるものである。(18-12)","名词+にして初めて","只有...才能够...","这样的描写，只有精通心理学的专家才能写得出来。","この技術は、長年の訓練を積んだ職人<span class='hl'>にして初めて</span>可能となる。","这项技艺，只有经过多年磨练的工匠才能做到。"],
+  ["124","揺られながら<span class='hl'>にしては</span>けっこう良く撮れていた。(14-12)","名/简体+にしては","就...而言 (却出乎意料)","就在颠簸的车上拍摄而言，照片拍得相当不错。","初めて作った<span class='hl'>にしては</span>、なかなかうまくできている。","就第一次做来说，做得相当不错。"],
+  ["125.1","メールの書き方ひとつ<span class='hl'>にしても</span>そうで現場だと場面に応じて指导できる。(15-7)","名/简体+にしても","即便...也...","即便只是写邮件这件小事也是如此，在现场可以根据情况进行指导。","休日<span class='hl'>にしても</span>、仕事のことが頭から離れない。","即便是休息日，也总是无法不想工作上的事。"],
+  ["125.2","政治的影響力が完全に失われることは<span class='hl'>ないにしても</span>、弱まることは間違いない。(10-7)","名/简体+にしても","即便...也...","即便不会完全丧失政治影响力，影响力减弱也是板上钉钉的事。","",""],
+  ["126.1","ふるさとの美しい海を見る<span class='hl'>につけ</span>、いつまでもこのままであってほしいと思う。","vる+につけ","每当... (都感到)","每当看到家乡美丽的大海，都希望它能永远保持现在的样子。","この写真を見る<span class='hl'>につけ</span>、子供の頃を懐かしく思い出す。","每当看到这张照片，都会深情地回想起童年时光。"],
+  ["126.2","都会から田舎に移り住んだ人の話を聞く<span class='hl'>につけ</span>、癒やす力を持っているとつくづく感じる。(11-7)","vる+につけ","每当... (都感到)","每当听到从城市搬去乡下定居的人讲述，都深切感受到乡村拥有一种治愈人心的力量。","",""],
+  ["127.1","ストーリー<span class='hl'>もさることながら</span>俳優の演技力によるところが大きい。(13-7)","名+もさることながら","...自不必说，...更是","（这部剧的人气）剧情自不必说，演员的演技更是功不可没。","料理の味<span class='hl'>もさることながら</span>、このお店は雰囲気が抜群だ。","这家店的料理味道自不必说，氛围更是一流。"],
+  ["127.2","能力というより知名度<span class='hl'>によるところが大きい</span>。","によるところが大きい","很大程度上取决于...","与其说是能力，知名度的因素占了很大比重。","このプロジェクトの成功は、チームの団結力<span class='hl'>によるところが大きい</span>。","这个项目的成功，很大程度上得益于团队的凝聚力。"],
+  ["128.1","冗談<span class='hl'>にもほどがある</span>","名词/ナA词干+にもほどがある","也要有个度","开玩笑也要有个限度。","人を馬鹿に<span class='hl'>するにもほどがある</span>。これは侮辱だ。","嘲弄别人也要有个度，这已经是侮辱了。"],
+  ["128.2","猫好き<span class='hl'>にもほどがある</span>だろうって言われたりする。(13-7)","名词/ナA词干+にもほどがある","也要有个度","有时会被说「喜欢猫也得有个限度吧」。","",""],
+  ["129","教育現場の長として<span class='hl'>あるまじき</span>行為と怒りの声が上がった。(17-12)","名+として/にあるまじき+名","作为...不该有的","此举被批评为身为教育工作者之首绝不该有的行为，愤怒之声四起。","医師<span class='hl'>としてあるまじき</span>行為として、厳しく処分された。","作为医生绝不该有的行为，受到了严厉处分。"],
+  ["130.1","頼んでも、無理だと言われる<span class='hl'>に決まっている</span> (15-12)","普通形+に決まっている","肯定是... / 必然...","就算拜托他，肯定也会被拒绝的。","そんなことを言ったら、彼女は怒る<span class='hl'>に決まっている</span>よ。","说那种话，她肯定会生气的。"],
+  ["130.2","人間である以上、ミスは避けられないものだ<span class='hl'>に決まっている</span>","普通形+に決まっている","肯定是... / 必然...","既然是人，犯错就是不可避免的，这是必然的。","",""],
+  ["132","知識はある<span class='hl'>に越したことはありません</span>が、人柄を重視しています。(16-12)","普通形+に越したことはない","最好不过了","有相关知识当然是越多越好，但我们更看重人品。","早めに準備するに<span class='hl'>越したことはない</span>。","早点准备是最好不过的了。"],
+  ["133","単に問題点を指摘しようとした<span class='hl'>にすぎず</span>、決定そのものに反対するものではない。","普通形+にすぎない","只不过是...罢了","只是想指出问题点而已，并不是反对决定本身。","これは私の個人的な意見<span class='hl'>にすぎない</span>。","这不过是我个人的意见而已。"],
+  ["134","A社の工場にあることが明らかになった<span class='hl'>にもかかわらず</span>、決してそれを認めようとはしなかった (15-7)","普通形+にもかかわらず","尽管...但是...","尽管调查结果已表明原因在于A公司的工厂，A公司却绝不肯承认这一点。","体調が悪い<span class='hl'>にもかかわらず</span>、彼女は最後まで演奏を続けた。","尽管身体不适，她依然坚持演奏到了最后。"],
+  ["135","同美術館ではこれ<span class='hl'>に先立ち</span>23日に関係者を招いて記念式典を行った。(17-12)","名/动る+に先立ち","在...之前","在此之前，该美术馆于23日邀请了相关人士举行了纪念仪式。","開会式<span class='hl'>に先立ち</span>、主催者からご挨拶がございます。","开幕式前，将由主办方致辞。"],
+  ["136","大人の観賞<span class='hl'>にたえる</span>ようなアニメ映画をと考えて作った作品だと語った。(15-12)","名/动る+に堪える","值得 / 经得起...","（导演表示）这是为了做出一部经得起成年人观赏的动画电影而创作的作品。","この論文は、国際的な評価<span class='hl'>に堪える</span>内容だと思う。","我认为这篇论文的内容经得起国际评审的检验。"],
+  ["137","私が接客<span class='hl'>するにあたって</span>常に考えているのは期待に<span class='hl'>応える</span>ために自分は何をすべきかだ (2021.7)","にあたって / に応える","当...时 / 响应...","在接待客人时，我一直在思考的是，为了回应（客人的）期待，自己应该做些什么。","新プロジェクトを始める<span class='hl'>にあたって</span>、まずチーム全員で目標を共有した。","在启动新项目之际，首先与团队全员共享了目标。"],
+  ["138.1","母が厳しかったのは私のことを思えばこそだった<span class='hl'>のだ</span>と親になった今ならわかる。(22-12)","～のは～のだ","是因为...","母亲之所以严厉，是因为真心替我着想——成为父母的现在，才总算明白了这一点。","彼が怒ったのは、君のことを心配していたから<span class='hl'>にほかならない</span>。","他之所以发火，无非是因为担心你。"],
+  ["138.2","大人だって大勢の前に何かをするのは緊張する<span class='hl'>のだから</span>子供がそうなるのも無理はない。(24-7)","～のは～のだ","因为...","就连大人在众人面前做事也会紧张，所以孩子紧张也是情有可原的。","",""],
+  ["138.3","サッカーを続けてこられたのは信頼できる仲間がいたから<span class='hl'>にほかならない</span>。(15-12)","～のは～からにほかならない","无非是因为...","能坚持踢足球到现在，无非是因为有值得信赖的伙伴在。","彼女が成功したのは、並外れた努力があったから<span class='hl'>にほかならない</span>。","她之所以成功，无非是因为付出了超乎常人的努力。"],
+  ["139.1","上位に入っていることが多い<span class='hl'>のみならず</span>、姿勢そのものも真面目で好感がもてる。","简体+のみならず","不仅...","成绩不仅经常名列前茅，对待学习的态度本身也非常认真，让人印象很好。","この技術は国内<span class='hl'>のみならず</span>、海外でも高く評価されている。","这项技术不仅在国内，在海外也备受好评。"],
+  ["139.2","単に木材の供給源として<span class='hl'>のみではなく</span>環境資源と捉える重要性が広く認識されてきている。(13-12)","简体+のみではなく","不仅...","森林不仅作为木材的供给来源，作为环境资源加以保护的重要性，也正在得到广泛认识。","彼は俳優<span class='hl'>のみならず</span>、優れた映画監督でもある。","他不仅是演员，也是一位出色的导演。"],
+  ["140.1","宿題がない大人が羨ましいと子供に言われたが、大人は<span class='hl'>大人で</span>大変なことがいろいろあるのだ。(15-12)","名词+は名词で","A也有A相应的...","被孩子说羡慕没有作业的大人，但大人也有大人各自的难处。","子供は子供で、子供<span class='hl'>なりの</span>悩みがある。","孩子也有孩子自己的烦恼。"],
+  ["140.2","時間があればと思うが、あったら<span class='hl'>あったで</span>、きっと遊んでしまう。(16-7)","VたらVたで","有了...也会有相应的问题","总觉得要是有时间就好了，但真有了时间，恐怕也只会拿去玩儿。","お金があったら<span class='hl'>あったで</span>、また別の悩みが出てくるものだ。","有了钱，又会有另外的烦恼冒出来，这是常有的事。"],
+  ["141.1","試験に落ちたら、落ちた<span class='hl'>で</span>、来年また受けるまでだ (18-12)","VたらVたで","落选就落选吧 (大不了)","考试没过就没过吧，大不了明年再考一次。","失敗したら失敗したで、またやり直せばいい。","失败了就失败吧，重新再来就好了。"],
+  ["141.2","自分が決めたことならそれは<span class='hl'>それで</span>ひとつの経験として受け入れられる。(18-12)","それはそれで","那样就那样吧","只要是自己决定的，就算结果不好，也能作为一种经历坦然接受。","あの計画は結局うまくいかなかったが、<span class='hl'>それはそれで</span>学べることも多かった。","那个计划最终没有顺利，但那也有那的收获。"],
+  ["142","いちいち本当のことを言わずに適当に答えて<span class='hl'>おけばいい</span>んだよ (18-12)","动ばいい / ておく","事先...就好了","那种事不必逐一说明实情，随便应付一下就好了。","大切な書類は、あらかじめコピーして<span class='hl'>おけばよかった</span>。","重要文件，事先复印一份就好了（没想到）。"],
+  ["143","謝れ<span class='hl'>ばいいものを</span>、弟はそれができなくて、すぐ言い訳する。(14-12)","Vばいいものを","明明...就好了 (实际没做)","明明道个歉就好了，可弟弟就是做不到，马上就开始找借口。","電話一本かけれ<span class='hl'>ばいいものを</span>、なぜ黙って帰ってしまったんだろう。","明明打个电话就好了，为什么不声不响就回去了呢。"],
+  ["144","すぐに治療して<span class='hl'>おけばよかったものを</span>、ほうっておくから悪化してしまったんだ。(21-12)","Vばよかったものを","要是...就好了 (表遗憾)","要是当时立刻治疗就好了，偏偏放任不管才导致病情恶化。","もっと早く相談して<span class='hl'>おけばよかったものを</span>、一人で抱え込んでいたから苦しくなった。","要是早点商量就好了，偏偏一个人扛着，才变得这么痛苦。"],
+  ["145.1","取引先の名前を間違えた<span class='hl'>ばかりに</span>、契約してもらえなかったことがある。(20-12)","连体形+ばかりに","就是因为... (导致不好结果)","就因为叫错了客户的名字，有过一次没能签成合同的经历。","道を一本間違えた<span class='hl'>ばかりに</span>、大幅な遅刻をしてしまった。","就因为走错了一条路，结果大幅迟到了。"],
+  ["145.2","余計なことをつい言ってしまった<span class='hl'>ばかりに</span>、自らに災いが降りかかる。(21-7)","连体形+ばかりに","就是因为...","就因为不小心说了多余的话，灾祸便降临到了自己身上。","",""],
+  ["146","いかなる理論でも、実証されなければ、多くの人に受け入れられ<span class='hl'>はしない</span>。(10-12)","Vます形+はしない","强调否定 (绝不会)","任何理论如果没有得到证实，都绝不会被大多数人所接受。","彼があんな頼み方をしても、誰も動いてくれ<span class='hl'>はしない</span>だろう。","他那样请求，恐怕也不会有人愿意配合的。"],
+  ["147","父は、読み<span class='hl'>もしないで</span>漫画を批判するから、本当に嫌になる。(16-12)","動ます形+も+しないで","连...都不做","父亲连看都不看一眼就批评漫画，真是让人反感。","話し合い<span class='hl'>もしないで</span>、一方的に結論を出すのは問題だ。","连商量都不商量，就单方面下结论，这样不妥。"],
+  ["148.1","自分のことについて<span class='hl'>ならともかく</span>家族の悪口を言われるのは我慢できない。(19-12)","ならともかく","如果是...也就罢了 (但是...)","如果只是说我自己也就罢了，但被人说家人的坏话我是绝对忍受不了的。","冗談<span class='hl'>ならともかく</span>、本気でそんなことを言うのはよくない。","如果是开玩笑还算了，但认真说那种话就不好了。"],
+  ["148.2","実際になるかどうか<span class='hl'>はともかく</span>、そんなことを言ってくれたことがうれしい。(24-7)","はともかく","暂且不论","实际上能不能实现且不论，他能这么说就已经让我很高兴了。","費用の問題<span class='hl'>はともかく</span>、この計画自体は素晴らしいと思う。","费用问题暂且不论，这个计划本身我认为非常出色。"],
+  ["149.1","高成長を続けるA国の象徴とも<span class='hl'>いうべき</span>存在となっている。(15-7)","vる+べき","应该 / 足以称为...","已经成为了持续高速增长的A国的象征性存在。","これは歴史<span class='hl'>に残るべき</span>偉大な発見だと言えるだろう。","可以说这是一项应当载入史册的伟大发现。"],
+  ["149.2","「御社で」と<span class='hl'>言うべきところを</span>、誤って「弊社で」と言ってしまった。","vる+べき","应当...","本该说「贵公司」，却误说成了「本公司」。","",""],
+  ["150.1","デートの約束がある日は、急いで<span class='hl'>帰るべく</span>業務をこなした (12-12)","动る+べく","为了...","有约会的那天，为了赶快回家，拼命处理完了手头的工作。","一刻も早く現場に駆けつける<span class='hl'>べく</span>、タクシーを飛ばした。","为了尽快赶到现场，打车一路飞奔。"],
+  ["150.2","わが社は、地球環境を<span class='hl'>守るべく</span>廃棄物の減量とリサイクルの推進に取り組んでいる。(18-7)","动る+べく","为了...","我公司为了保护地球环境，正致力于减少废弃物、推进资源回收利用。","",""]
+];
+
+/* ===== PART 4 ===== */
+const DATA4 = [
+["151","一日では見きれない<span class='hl'>ほど</span>の作品が展示されていた。(24-12)","V普/A普/Naな+ほど","达到...的程度","展出的作品多到一天都看不完。","体が震えるほど、その演奏に感動した。","那场演奏令我感动到浑身颤抖。"],
+  ["152","自慢する<span class='hl'>ほどのことではない</span>が、入社以来10年一度も遅刻をしたことがない (10-12)","ほどの+こと+ではない","没到...的那种程度","虽然也不是什么值得炫耀的事，但我入职以来十年一次都没迟到过。","泣くほどのことではないが、少し残念だ。","还没到要哭的程度，但确实有点遗憾。"],
+  ["153","資格を取っただけで希望の職につける<span class='hl'>ほど世間は甘くない</span>らしい。(16-12)","Aは Bほど ～ない","没有B那么...","社会似乎并没有「只要拿到资格证就能从事理想职业」那么简单。","現実は思っていたほど甘くなかった。","现实没有想象中那么美好。"],
+  ["154.1","徹夜<span class='hl'>してまで</span>、仕事をこなす。","vて形 まで","甚至不惜... / 竟然到...的地步","甚至不惜通宵来完成工作。","体を壊してまで働く必要はない。","没必要不惜搞垮身体地拼命工作。"],
+  ["154.2","子供の遊ぶ時間を<span class='hl'>奪ってまで</span>無理にやらせる必要はないと思う (20-12)","vて形 まで","甚至不惜...","我认为没必要甚至剥夺孩子的玩耍时间来强迫他们学习。","",""],
+  ["154.3","家庭を<span class='hl'>犠牲にしてまで</span>となるとそれはちょっと問題です。(11-7)","vて形 まで","甚至不惜...","如果到了甚至要牺牲家庭的地步，那就有点问题了。","",""],
+  ["155","支店長を任される<span class='hl'>までになった</span>が、和菓子職人を目指し、45歳で退職した。(18-12)","vる までになる","终于达到了...的程度 (积极)","虽然已经升到了被委任为分店长的地步，但为了追求成为和菓子职人的梦想，在45岁时辞职了。","3年の練習で、プロと互角に戦えるまでになった。","经过三年练习，终于达到了能与职业选手抗衡的水平。"],
+  ["156","解决には至らない<span class='hl'>までも</span>気持ちが楽になるだろう。(17-12)","vないまでも","即便达不到...程度，也...","虽然可能还无法彻底解决问题，但说出来心里会轻松一些吧。","完璧とはいかないまでも、及第点は取れると思う。","即便达不到完美，我觉得及格分应该是能拿到的。"],
+  ["157","そんな簡単なこと、わざわざあなたに、説明してもらう<span class='hl'>までもない</span> (21-7)","vる までもない","没必要...","那么简单的事，完全没必要特意麻烦你来解释。","わざわざ電話する<span class='hl'>までもない</span>ことだから、メールで伝えておいた。","没必要特意打电话，所以就发邮件告知了。"],
+  ["158","景気が回復してきていると実感できる<span class='hl'>までに至らない</span>企業もまだ多い。(18-12)","vる までに至らない","还没达到...的地步","仍有很多企业还没达到能切身感受到经济正在好转的地步。","話し合いはしたが、合意<span class='hl'>に至らなかった</span>。","虽然进行了协商，但未能达成一致。"],
+  ["159.1","友人に<span class='hl'>誘われるまま</span>、テニス部に入った。(22-12)","被动态 + まま","任凭 / 随...","随着朋友的邀请，就加入了网球部。","流れに<span class='hl'>身を任せるまま</span>、知らない街を歩き続けた。","顺着感觉，就这样在陌生的街道上一直走下去。"],
+  ["159.2","店員に<span class='hl'>勧められるまま</span>大きいテーブルを買ってしまった。(10-7)","被动态 + まま","任凭 / 听凭...","听凭店员的推荐，就买了一张大桌子。","",""],
+  ["160","真夏に戻ったかのような日も<span class='hl'>あれば</span>ひんやりとした日も<span class='hl'>あり</span>、体調を崩しやすい。(22-12)","も...ば...も","既有...又有...","既有仿佛回到盛夏的日子，也有凉飕飕的日子，容易生病。","彼女は笑顔を見せることも<span class='hl'>あれば</span>、泣き出すこともある、感情豊かな人だ。","她有时展露笑颜，有时又哭了起来，是个情感丰富的人。"],
+  ["161.1","<span class='hl'>父が父なら、子も子だ</span>。","N1 が N1 なら N2 も N2 だ","上梁不正下梁歪 / 双方都不像样","父亲不像样，孩子也跟着不像样。","先生が先生なら、生徒も生徒だ。","老师不像话，学生也跟着不像话。"],
+  ["161.2","もちろん悪いのは彼だけど、それくらいのことで怒った<span class='hl'>君も君だよ</span> (12-12)","N も N だ","你也有不对的地方","当然错在他，但你为这点小事就发那么大火，你也有不对的地方。","",""],
+  ["162.1","このプロジェクトが成功する<span class='hl'>もしないも</span>、リーダーの君にかかっている。","动るも～ないも","成败都...","这个项目能不能成功，全看你这个领导了。","試合に勝つも負けるも、チーム全員の気持ち次第だ。","比赛的胜负，全在于团队每一个人的心态。"],
+  ["162.2","存在が知られないことには<span class='hl'>売れるも売れないもない</span>。","动るも～ないも","卖不卖得动都谈不上","如果存在不被人知晓，就根本谈不上卖得动卖不动。","",""],
+  ["163","3歳前後の子供は、何でも知りたがる<span class='hl'>ものです</span>。(24-7)","连体形+ものです","本质 / 应当如此","3岁左右的孩子，什么都想知道，这是天性。","人は失って初めてその大切さに気づく<span class='hl'>ものです</span>。","人往往要失去之后，才会意识到其珍贵，这是人之常情。"],
+  ["164","5倍？ありえないよ。どう考えてもさすがに<span class='hl'>無理ってもんだ</span>。(20-12)","～というものだ","这就是所谓... / 实在是...","5倍？不可能的。不管怎么想，那实在是太离谱了。","そんなに急かすのは、さすがに無理<span class='hl'>ってもんだ</span>よ。","催那么急，实在是太强人所难了。"],
+  ["165","単に時間をかけてがんばればいい<span class='hl'>というものではない</span>と私は思う。(16-12)","というものではない","并不是...就好","我认为并不是只要花时间努力就好。","謝ればいい<span class='hl'>というものではない</span>。誠意ある行動が大切だ。","并不是道个歉就了事的，诚意的行动才是关键。"],
+  ["166","皆さんにはぜひこれからも続けていって<span class='hl'>ほしいものです</span> (12-7)","てほしいものです","非常希望...","真心希望大家今后也能坚持办下去。","もう少し気を遣って<span class='hl'>ほしいものです</span>ね。","还是希望能多体谅一下别人呢。"],
+  ["167","社会人になって<span class='hl'>からというもの</span>、運動する機会がすっかり減ってしまった。(22-12)","てからというもの","自从...之后 (发生巨大变化)","自从步入社会后，运动的机会就彻底减少了。","子供が生まれて<span class='hl'>からというもの</span>、生活がすっかり変わった。","自从孩子出生后，生活就完全变了样。"],
+  ["168","もう二度と恋こそ<span class='hl'>するものか</span>と固く心に誓ったはずだったが。(10-7)","动る+ものか (もんか)","决不... / 哪能...","本该在心里暗暗发誓绝不再谈恋爱了，却……","こんな屈辱的な扱いを、黙って受け入れる<span class='hl'>ものか</span>。","这种屈辱性的对待，我哪能默默接受。"],
+  ["169","皿が安っぽい。もう少し良いものを<span class='hl'>使えないものか</span>と思う。(19-7)","动+ないものか","难道就不能...吗？ (愿望)","餐具太廉价了，我在想难道就不能换点好一点的吗。","もう少し早く連絡して<span class='hl'>くれないものか</span>と、いつも思う。","我总是在想，能不能稍微早一点联系我呢。"],
+  ["170","歌っている子供たちの表情は、<span class='hl'>真剣そのものだ</span> (23-7)","名+そのものだ","简直就是...","那些唱歌的孩子们，表情简直就是认真本身。","今日の試合は、緊張<span class='hl'>そのものだった</span>。","今天的比赛，简直就是紧张本身。"],
+  ["171.1","文句の<span class='hl'>つけようがない</span> (14-7)","Vます形+ようがない","无从... / 没办法...","简直无懈可击，没什么好挑剔的。","彼の判断は正しく、反論の<span class='hl'>しようがない</span>。","他的判断是正确的，根本无从反驳。"],
+  ["171.2","能力は疑い<span class='hl'>ようがない</span>ものの、首相になるにはまだ早い (12-12)","Vます形+ようがない","无可... / 没法...","他的能力毋庸置疑，但当首相还为时尚早。","",""],
+  ["171.3","会社の成長など<span class='hl'>望みようもない</span> (14-12)","Vます形+ようがない","无法...","公司的成长也就无从谈起。","",""],
+  ["171.4","まさに奇跡としか<span class='hl'>言いようがない</span>と絶賛している。","Vます形+ようがない","没法说 / 只能说是...","（评委们）盛赞道：简直只能说是奇迹。","",""],
+  ["172","昔から「毒も<span class='hl'>使いようによっては</span>薬になる」と言われている。(12-7)","使いようによっては","根据用法不同...","自古就有「毒药根据用法的不同也能变成良药」的说法。","情報も<span class='hl'>使いようによっては</span>武器にも毒にもなる。","信息根据使用方式的不同，既能成为武器，也能变成毒药。"],
+  ["173","今日から12月だ。今年ももうすぐ<span class='hl'>終わろうとしている</span>。(23-12)","无意志动词ようとしている","眼看就要... / 就要...","从今天起就是12月了，今年眼看也快过完了。","夜が明けようとしている空に、一番星が輝いていた。","在即将破晓的天空中，一颗星星正闪烁着光芒。"],
+  ["174.1","市民の心をつかもうと<span class='hl'>したものの</span>、支持が得られず落選した。(16-7)","ようとする","想要... / 试图...","（候选人）试图争取市民的心，但未获支持，以落选告终。","立ち上がろうとしたものの、足に力が入らなかった。","试图站起来，但双腿却使不上力。"],
+  ["174.2","汚れを落とそうと<span class='hl'>するあまり</span>、強い力で磨いてしまいがちです (21-7)","ようとする","想要...","因为太想把污垢去除，往往容易用力过猛。","",""],
+  ["174.3","単に問題点を指摘し<span class='hl'>ようとした</span>にすぎない。","ようとする","想要...","只是想指出问题点而已。","",""],
+  ["174.4","車から出ようと<span class='hl'>したとたんに</span>、大粒の雨が降ってきた。(19-12)","ようとする","正要...","正要从车里出来，大雨就落了下来。","",""],
+  ["174.5","不正に现金を引き出そうと<span class='hl'>したとして</span>、男が逮捕された。(12-7)","ようとする","试图...","一名男子以涉嫌试图非法取现被逮捕。","",""],
+  ["175","娘はぼくの話を<span class='hl'>聞こうとしない</span>んだ (15-7)","ようとはしない","完全不想...","女儿完全不愿意听我说话。","彼は謝ろうとしないし、話し合い<span class='hl'>にも応じようとしない</span>。","他既不道歉，也完全不愿意协商。"],
+  ["176.1","一日も早く回復<span class='hl'>されますように</span>。(16-7)","vます/ませんように","祝愿... / 希望...","祝愿您能早日康复。","試験がうまくいき<span class='hl'>ますように</span>と、神社でお祈りした。","在神社祈愿考试顺利。"],
+  ["176.2","今日こそ何も<span class='hl'>起きませんように</span> (14-7)","vます/ませんように","祝愿... / 希望...","希望今天千万别再出什么乱子了。","",""],
+  ["177.1","竹山鉄道が、今年の3月31日<span class='hl'>をもって</span>廃止された。(13-7)","名词をもって","到...为止 / 截至... (时间节点)","竹山铁路于今年3月31日起正式废止。","本日<span class='hl'>をもって</span>、当店は閉店いたします。","本店即日起正式闭店。"],
+  ["177.2","体育館は本年3月15日<span class='hl'>をもって</span>閉館しました。(22-12)","名词をもって","到...为止","体育馆已于今年3月15日闭馆。","",""],
+  ["178","そもそも<span class='hl'>何をもって</span>幸せとするのだろうか。(15-7)","名をもって","用 / 以... (方式手段)","到底以什么来定义幸福呢？","<span class='hl'>何をもって</span>成功と言えるのか、人によって基準は違う。","以什么来定义成功，每个人的标准各有不同。"],
+  ["179","私が持つノウハウを<span class='hl'>もってすれば</span>、早期の黒字化が図れる。(20-12)","名をもってすれば","如果用...的话 (必定能...)","如果利用我所掌握的技术，确信能早日实现扭亏为盈。","この設備<span class='hl'>をもってすれば</span>、大量生産も夢ではない。","有了这套设备，大规模生产也不是梦了。"],
+  ["180","車内の混雑を<span class='hl'>よそに</span>、平然とパソコンで作業に没头していた。(16-12)","名をよそに","无视... / 不顾...","无视车厢内的拥挤，旁若无人地埋头用电脑干活。","周囲の心配<span class='hl'>をよそに</span>、彼女は平然としていた。","不顾周围人的担心，她神情自若。"],
+  ["181","多くの企業が事業からの撤退を<span class='hl'>余儀なくされている</span>。(19-12)","名を余儀なくされる","被迫... / 无奈只能...","许多企业被迫从该业务中撤退。","悪天候のため、登山を中止<span class='hl'>することを余儀なくされた</span>。","由于恶劣天气，被迫中止了登山计划。"],
+  ["182.1","古い冷蔵庫を、引っ越し<span class='hl'>を機に</span>買い替えた。(23-12)","名,动词のを機に","以...为契机","趁着搬家的机会，把旧冰箱换掉了。","留学<span class='hl'>を機に</span>、自分の将来について真剣に考えるようになった。","以留学为契机，开始认真思考自己的未来了。"],
+  ["182.2","開業90周年を迎える<span class='hl'>のを機に</span>最新型車両を導入した。(10-12)","名,动词のを機に","以...为契机","以迎来开业90周年为契机，引进了最新型号的车辆。","",""],
+  ["183","東京で開催される<span class='hl'>のを皮切りに</span>、全国を巡回していく予定だ。(21-7)","名,动词のを皮切りに","以...为开端 (接连展开)","以在东京举办为开端，计划在全国巡回。","この映画は日本公開<span class='hl'>を皮切りに</span>、世界各地で順次公開される予定だ。","这部电影以在日本上映为开端，计划在世界各地陆续上映。"],
+  ["184.1","産卵を<span class='hl'>控えた</span>雌に限っての行動なのだ。(24-7)","名を控える","面临 / 临近","（吸血的）其实只限于临近产卵的雌蚊。","試験を<span class='hl'>控えて</span>、毎晩遅くまで勉強している。","面临考试，每晚都学习到很晚。"],
+  ["184.2","半年後に大学受験を<span class='hl'>控えて</span>、現在活動を休止している。(19-12)","名を控える","面临 / 临近","面临半年后的大学入学考试，目前正暂停活动。","",""],
+  ["185.1","健康意識の高まりを<span class='hl'>受けて</span>、健康食品は急成長している。(24-12)","名词を受けて","受到...的影响 / 响应...","受健康意识提升的影响，健康食品产业正飞速发展。","市民の要望<span class='hl'>を受けて</span>、市は新しい公園を整備することにした。","响应市民的要求，市政府决定整修一座新公园。"],
+  ["185.2","景気の回復倾向を<span class='hl'>受けて</span>、給与の支給額が増えると見込まれている。(14-12)","名词を受けて","受到...","受经济复苏趋势的影响，预计工资发放额将有所增加。","",""],
+  ["185.3","燃料価格の高腾を<span class='hl'>受けて</span>、複数の航空会社が运赁を值上げした。","名词を受けて","受到...","受燃料价格飙升影响，多家航空公司提高了票价。","",""],
+  ["186","店員の失礼な態度に大変<span class='hl'>不快な思いをした</span>","连体形+思いをする","体验到某种感觉/心情","因店员失礼的态度而感到非常不快。","親切にしてもらって、温かい<span class='hl'>思いをした</span>。","受到了亲切的对待，心里暖暖的。"],
+  ["187","責任の重さに身が<span class='hl'>引き締まる思いです</span> (10-12)","思いです","感到...的心情","感受到责任之重，精神为之一振。","彼の言葉に胸が痛む<span class='hl'>思いがした</span>。","他的话让我心里刺痛了一下。"],
+  ["188","親が子供を注意するのは、子供の<span class='hl'>ためを思って</span>のことだ。(12-12)","人のためを思う","为某人着想","父母管教孩子，全是出于为孩子着想。","先生が厳しいのも、生徒の<span class='hl'>ためを思って</span>のことだ。","老师的严格，也是出于为学生着想。"],
+  ["189","<span class='hl'>探すったって</span>、こんな広い場所でどうやって探すの？(18-7)","ったって","即便说... / 说是...","说是要找，在这么大的地方该怎么找啊？","頑張れ<span class='hl'>ったって</span>、一人でできることには限界がある。","说是努力，一个人能做的事终究是有限度的。"],
+  ["190","デザートが<span class='hl'>ただっていう</span>だけじゃないか","っていう","也就是所谓...","不过就是甜点免费而已嘛。","それ<span class='hl'>って</span>、つまり断られた<span class='hl'>っていう</span>こと？","那就是说，被拒绝了？"],
+  ["191","さっきの話が<span class='hl'>冗談だって</span>ことくらいわかるだろうに (10-12)","だって","是...","刚才那番话是玩笑，这点应该能明白吧，可他却轻而易举地信了。","彼が来ない<span class='hl'>って</span>本当に？もう少し待ってみようよ。","他真的不来了？再等等看吧。"],
+  ["192","自分から<span class='hl'>言っといて</span>忘れるなんて信じられない。(21-12)","言っておいて (言っといて)","明明事先说了却...","你自己开口说的，竟然给忘了，真是让人难以置信。","約束して<span class='hl'>おきながら</span>平気でドタキャンするなんて、信じられない。","明明约好了，却毫不在意地临时爽约，真是无法相信。"],
+  ["193","製品には<span class='hl'>なんら</span>問題はないと強調した。(21-12)","なんら～ない","没有任何... / 丝毫没有...","（相关方）强调产品本身没有任何问题。","この件については、私は<span class='hl'>なんら</span>関係していない。","关于这件事，我没有任何关联。"],
+  ["194","私はオリンピックには<span class='hl'>まるで</span>興味がない。","まるで... ない","完全没... / 全然没...","我对奥运会完全没兴趣。","彼女の説明は<span class='hl'>まるで</span>要領を得ない。","她的解释完全不得要领。"],
+  ["195","少し遅れたぐらいで<span class='hl'>なにも</span>そんなに怒らなくてもいいだろう。(18-7)","なにも... ない","没必要特别...","只不过稍微迟到了一点，没必要发那么大火吧。","<span class='hl'>なにも</span>そこまで言わなくてもいいじゃないか。","没必要说到那种程度吧。"],
+  ["196","資料を社外に持ち出すことは、<span class='hl'>いっさい</span>認められていない。(15-12)","一切ない","绝不... / 一切都不...","将资料带出公司，是被绝对禁止的。","彼は事件についての質問に、<span class='hl'>一切</span>答えなかった。","他对有关事件的提问，一概不予回答。"],
+  ["197","<span class='hl'>久しく</span>映画を見ていない。(23-12)","久しく... ていない","很久没...了","很久没看电影了。","<span class='hl'>久しく</span>会っていない友人に、突然連絡が来た。","久未联系的朋友，突然来了消息。"],
+  ["198","<span class='hl'>とても</span>100年前に建てられたものとは<span class='hl'>思えない</span>ほどのデザインだ。(22-12)","とても... ない","怎么也无法...","其设计风格让人怎么也无法相信是100年前建成的。","<span class='hl'>とても</span>一人でできるとは<span class='hl'>思えない</span>作業量だ。","工作量之大，怎么也不觉得一个人能完成。"],
+  ["199","<span class='hl'>せめて</span>気分<span class='hl'>だけでも</span>南極を感じてもらおう (13-7)","せめて...だけでも","哪怕只有...也好 / 至少...","希望能让（企鹅们）至少在心情上感受到南极的凉爽。","<span class='hl'>せめて</span>お礼の言葉<span class='hl'>だけでも</span>伝えたかった。","至少想传达一声感谢。"],
+  ["200","富士山頂から見た景色は<span class='hl'>なんと</span>美しかった<span class='hl'>ことか</span> (18-7)","なんと... ことか","多么...啊！","从富士山顶看到的景色，是多么壮美啊！","あの日の出来事は、<span class='hl'>なんと</span>恥ずかしかった<span class='hl'>ことか</span>。","那天发生的事，真是太丢人了！"]
+];
+
+/* ===== PART 5 ===== */
+const DATA5 = [
+["201.1","近年、子どもの読書離れが指摘されているが、<span class='hl'>はたして</span>本当に減っているの<span class='hl'>だろうか</span>。(13-7)","果たして～だろうか","到底/果真是那样吗？ (怀疑/反问)","近年来孩子远离书籍的现象备受关注，但阅读量果真在减少吗？","<span class='hl'>果たして</span>彼の言うことは本当なの<span class='hl'>だろうか</span>。半信半疑だ。","他说的话究竟是真的吗？我将信将疑。"],
+  ["201.2","次の試合は優勝候補同士の対決です。<span class='hl'>果たして</span>どちらが勝つのでしょうか (16-7)","果たして～だろうか","到底/果真是...","下一场是两位夺冠热门之间的对决，到底哪一方会获胜呢？","",""],
+  ["202","バイオリンは半年レッスンを受けても、<span class='hl'>せいぜい</span>正しい持ち方ができるようになる<span class='hl'>ぐらい</span>だそうだ。(21-12)","せいぜい...ぐらい","顶多也就这种程度","据说学小提琴练半年，顶多也就能掌握正确的持琴姿势。","留学しても<span class='hl'>せいぜい</span>日常会話ができるようになる<span class='hl'>ぐらい</span>だ。","就算留学，顶多也就能达到日常对话的水平。"],
+  ["203","最近は運動不足だ。<span class='hl'>何しろ</span>外出といったらスーパーに行く程度の<span class='hl'>もので</span>、あとは家にいる。(14-7)","何しろ+もので","毕竟/因为...","最近缺乏运动。毕竟说到外出也就去趟超市，剩下时间都待在家里。","<span class='hl'>何しろ</span>初めてのことな<span class='hl'>もので</span>、何から始めればいいかわからなかった。","毕竟是第一次，所以不知道从哪里开始。"],
+  ["204","今日は祝日だから、<span class='hl'>どうりで</span>空いてる<span class='hl'>はずだ</span> (10-7)","どうりで...はずだ","怪不得 (表领悟理由)","今天是节假日，怪不得人少，理所当然的。","<span class='hl'>どうりで</span>彼が来ないはずだ。風邪だって聞いたよ。","他果然没来，怪不得呢，听说他感冒了。"],
+  ["205","図書館っていいね。<span class='hl'>だって</span>、自分で買わなくてもたくさんの本が読めるん<span class='hl'>だもん</span>。(23-7)","だって...だもん","因为...嘛 (表理由/撒娇)","图书馆真好啊。因为不用自己买就能读到这么多书嘛。","怒らないでよ。<span class='hl'>だって</span>、本当のことを言っただけな<span class='hl'>んだもん</span>。","别生气嘛，因为我只是说了实话嘛。"],
+  ["206.1","兄が面接から帰ってきた。表情が明るいところを見ると、<span class='hl'>どうやら</span>うまくいった<span class='hl'>ようだ</span>。(19-7)","どうやら～ようだ","总觉得好像/看来...","哥哥从面试回来了。看他表情轻松，看来好像进行得很顺利。","空が暗くなってきた。<span class='hl'>どうやら</span>雨が降りそうだ。","天色暗下来了，看来好像要下雨了。"],
+  ["206.2","うちの猫は、カメラを向けると逃げてしまう。<span class='hl'>どうやら</span>レンズが怖い<span class='hl'>ようだ</span>。(14-12)","どうやら～ようだ","总觉得好像...","我家的猫一对着镜头就跑，看来好像很害怕镜头。","",""],
+  ["207","雑誌で紹介された<span class='hl'>からといって、必ずしも</span>おいしいレストラン<span class='hl'>というわけではない</span>","からといって...わけではない","虽说...但未必...","虽说是杂志上介绍过的，但未必就是好吃的餐厅。","有名な大学を出た<span class='hl'>からといって、必ずしも</span>成功できる<span class='hl'>というわけではない</span>。","虽说是名校毕业，但未必就一定能成功。"],
+  ["208","チケットをもらったが、仕事で忙しく行けそうにないので、<span class='hl'>どうしたものか</span>と悩んでいる。","どうしたものか","怎么办才好呢？","收到了门票但工作太忙没法去，正发愁该怎么办才好。","このプロジェクト、予算が足りなくて、<span class='hl'>どうしたものか</span>と困っている。","这个项目预算不足，正为该怎么办而发愁。"],
+  ["209","広い<span class='hl'>なんてもんじゃないよ</span>、1日じゃ全部回れなかったよ (22-12)","なんてもんじゃない","岂止是.../简直太...","那儿哪是能用「大」来形容的，简直太大了，一天根本逛不完。","うれしい<span class='hl'>なんてもんじゃない</span>、感動で涙が止まらなかった。","岂止是高兴，感动得眼泪都止不住了。"],
+  ["210","今度作り方教えて。<span class='hl'>時間があるときでいいから</span> (15-12)","～でいいから","哪怕是...也可以 (请求)","等你有空的时候教教我怎么做，这就好了。","返事はメール<span class='hl'>でいいから</span>、必ず連絡してね。","回复发邮件就好了，一定要联系我哦。"],
+  ["211.1","主人公と恋人が、親に無理やり<span class='hl'>別れさせられそうになる</span>話しなんだ (12-7)","使役被动 (させられる)","被迫做某事","讲的是主人公和恋人差点被父母强行拆散的故事。","上司に残業<span class='hl'>させられた</span>せいで、大事な約束を守れなかった。","被上司强迫加班，结果没能赴重要的约。"],
+  ["211.2","あれこれ質問に<span class='hl'>答えさせられたあげく</span>、対応できないと言われた。(11-7)","使役被动 (させられる)","被硬拉着做...","被拉着回答了一大堆问题，最终却被告知无法处理。","",""],
+  ["212","修理してもらえたので、これでもう暑さに<span class='hl'>悩まされる</span>ことはない (24-7)","受动态 (悩まされる)","深受...的困扰","空调修好了，这下再也不用受高温的困扰了。","慢性的な騒音に<span class='hl'>悩まされて</span>いる住民が多い。","深受长期噪音困扰的居民不在少数。"],
+  ["213","私の一言に感動した妻に、<span class='hl'>泣かれてしまった</span>。(22-12)","间接被动 (受害/困扰)","受...影响 (束手无策)","妻子被我的一番话感动得哭了起来，弄得我手足无措。","試験中に隣の人に咳き込まれ、集中<span class='hl'>できなかった</span>。","考试中旁边的人不停咳嗽，害得我无法集中。"],
+  ["214","あのころのことが昨日のことのように<span class='hl'>思い出される</span>","自发被动 (思い出される)","自然而然想起","那段时光，自然而然地如同昨日般浮现在眼前。","故郷の景色が急に<span class='hl'>思い出された</span>。","故乡的风景突然自然而然地浮现在脑海里。"],
+  ["215.1","私、今日でこのサークルを<span class='hl'>辞めさせてもらおう</span>かと思って (16-12)","使役授受 (させてもらう)","请允许我...","我想请允许我从今天起退出这个社团。","少し早く<span class='hl'>帰らせてもらえません</span>か。体調が悪くて。","能不能请允许我稍微早点回去，我身体不太舒服。"],
+  ["215.2","被害者の方のお話を<span class='hl'>聞かせていただく中で</span>、力になりたいと思いました (18-7)","使役授受 (させていただく)","承蒙允许...","在承蒙倾听受害者讲述的过程中，产生了想要帮助他们的想法。","本日はご挨拶<span class='hl'>させていただきたく</span>、伺いました。","今日特来，是想借此机会向您问候致意。"],
+  ["216","営業の立場から<span class='hl'>言わせてもらえば</span>、そこまでやるのは厳しいです。(12-12)","私に言わせてもらえば","让我说的话/在我看来","要让我从销售的立场来说的话，做到那一步是非常艰难的。","私に<span class='hl'>言わせてもらえば</span>、この計画にはまだ改善の余地がある。","让我来说的话，这个计划还有改善的余地。"],
+  ["217","友達<span class='hl'>に言わせると</span>、私はけっこう怒りっぽいらしい。(13-12)","人に言わせると","如果让...来说的话","如果让朋友来说，我好像挺易怒的。","専門家<span class='hl'>に言わせると</span>、この投資はリスクが高すぎるそうだ。","让专家来说的话，这项投资风险太高了。"],
+  ["218.1","夫は私に、本当に大切なものは何なのかを<span class='hl'>気づかせてくれる</span>存在です。(16-12)","使役授受 (させてくれる)","对方让我意识到...","丈夫是能让我意识到真正重要的东西是什么的存在。","この経験が私に人の痛みを<span class='hl'>わかってくれた</span>。","这段经历让我理解了他人的痛苦。"],
+  ["218.2","この曲は、私にまた新しい恋をしようと<span class='hl'>思わせてくれた</span>曲です。(13-7)","使役授受 (させてくれる)","对方让我...","这首歌让我产生了想要重新恋爱的念头。","彼の言葉は、私にもう一度挑戦しようと<span class='hl'>思わせてくれた</span>。","他的话让我产生了再挑战一次的念头。"],
+  ["219","弾いてくれる方がいるなら、ぜひもらって<span class='hl'>やってください</span>。(22-12)","授受 (てやる)","给... (地位高对低/亲近)","如果有会弹的人，请务必将它（吉他）收下。","子供に絵本を読んで<span class='hl'>やった</span>。","给孩子读了绘本。"],
+  ["220.1","面白さを感じて<span class='hl'>もらおうと</span>、コンテストを始めた。(22-12)","授受 (てもらう)","让/请某人做...","为了让（大家）感受到乐趣，开始举办了这项比赛。","もっと早く言って<span class='hl'>もらえれば</span>、対応できたのに。","要是早点告诉我，我还能想办法应对的。"],
+  ["220.2","代わることもできないので、自分の力で頑張って<span class='hl'>もらう</span>しかない。(16-7)","授受 (てもらう)","只能让他自己...","我也帮不上忙，只能让他靠自己的力量去努力了。","",""],
+  ["221.1","ご注文の品を<span class='hl'>お届けにあがります</span> (2012-12)","谦语 (あがる)","前往/去 (行く)","现在就为您送货过去。","担当者が<span class='hl'>ご説明にあがります</span>ので、少々お待ちください。","负责人将前往为您说明，请稍候。"],
+  ["221.2","スタッフが<span class='hl'>お迎えにあがります</span>ので、予定時間をお知らせください (20-12)","谦语 (あがる)","前往/接机","工作人员会前往迎接，请告知预计到达时间。","",""],
+  ["222.1","教育講演会には、沢山の方が<span class='hl'>おいでくださいました</span> (23-7)","敬语 (おいでくださる)","光临/来 (来る)","有非常多的人光临了（这次）讲座。","遠いところ<span class='hl'>おいでくださいまして</span>、誠にありがとうございます。","特地从远处赶来，真的非常感谢。"],
+  ["222.2","先生に<span class='hl'>おいでいただく</span>からには、名物料理を出したいと思います (20-12)","敬语 (おいでいただく)","请...光临 (来てもらう)","既然请到了老师光临，我想准备特色菜招待。","",""],
+  ["222.3","東山さんは昔のことを鮮明に覚えて<span class='hl'>おいでになり</span>驚いた。(16-12)","敬语 (おいでになる)","处于/在 (いる)","东山先生对往事记忆犹新，令人惊讶。","社長はただいまお電話中で<span class='hl'>おいでになります</span>。","总经理现在正在通话中。"],
+  ["223.1","相談窓口に<span class='hl'>お越しになる</span>際は、事前にご連絡をお願いします (24-7)","敬语 (お越しになる)","光临/来 (来る)","光临咨询窗口时，请事先联系。","ご都合のよい時間に<span class='hl'>お越しください</span>。","请在方便的时间前来。"],
+  ["223.2","ABC銀行の山下さんが<span class='hl'>見えました</span>。応接室でお待ちです。(23-12)","敬语 (見える)","来 (来る)","ABC银行的山下先生已经来了，正在接待室等候。","社長がもうすぐ<span class='hl'>見える</span>はずです。","总经理应该马上就到了。"],
+  ["224","掲げた政策を、私自らが先頭に立って実行して<span class='hl'>まいります</span>。(14-7)","谦语 (まいる)","进行/去 (行く/来る)","（我）将亲自挂帅，带头执行所提出的政策。","これからも精一杯努力して<span class='hl'>まいります</span>。今後ともよろしくお願い申し上げます。","今后也将继续全力以赴，敬请多多关照。"],
+  ["225.1","あれでは何の説明<span class='hl'>にもなっておらず</span>、わが社の信用が失われるだけだ。(19-7)","谦语 (おる/おらず)","处于某状态 (いる)","那样的说明根本算不上解释，只会损害公司的信誉。","詳細は決まって<span class='hl'>おらず</span>、追ってご連絡いたします。","详情尚未确定，后续将另行通知。"],
+  ["225.2","来ることは参加者には<span class='hl'>知らされておらず</span>、突然の登場に驚いていた。(14-7)","谦语 (おる/おらず)","处于某状态 (いる)","参加者们并不知道他会来，对他突然出现感到惊讶。","",""],
+  ["226.1","参加希望者は 1月15日までに、村田まで<span class='hl'>お知らせ願います</span>。(17-12)","敬语 (お..願う)","拜托请... (郑重请求)","有意参加者请在1月15日前通知村田。","ご意見がございましたら、担当者まで<span class='hl'>お知らせ願います</span>。","如有意见，请告知负责人。"],
+  ["226.2","優勝おめでとうございます。今のお気持ちを<span class='hl'>お聞かせ願えますか</span>。(11-12)","敬语 (お..願う)","拜托能否让我听听...","恭喜夺冠，能谈谈您现在的心情吗？","",""],
+  ["227","工事中ご不便をおかけしますが、どうか<span class='hl'>ご理解いただきたく</span>お願い申し上げます。(10-7)","谦语 (いただく)","恳请理解/希望得到","施工期间给您带来诸多不便，恳请您的理解。","ご多忙中とは存じますが、<span class='hl'>ご確認いただきたく</span>存じます。","深知您百忙之中，但恳请您予以确认。"],
+  ["228","店長から一言<span class='hl'>おっしゃってくださいませんか</span> (13-12)","敬语 (おっしゃる)","请您...好吗？ (郑重)","能否请店长说一句（提醒一下）？","何かお気づきの点がございましたら、ぜひ<span class='hl'>おっしゃってください</span>。","如有任何发现，请务必告知。"],
+  ["229","多大なるご迷惑をおかけしましたことを深く<span class='hl'>おわび申し上げます</span> (10-12)","敬语 (申し上げます)","深表歉意 (固定)","给您造成了极大的困扰，在此深表歉意。","今後このようなことが二度と起きないよう、<span class='hl'>お約束申し上げます</span>。","承诺今后绝不再发生此类情况。"],
+  ["230","はい、この企画の説明は、課長が<span class='hl'>ご説明なさいます</span>。(17-7)","敬语 (なさる)","尊长做某事 (する)","是的，这个企划将由课长来进行说明。","田中先生が直接<span class='hl'>ご指導なさいます</span>ので、ご安心ください。","将由田中老师亲自指导，请放心。"],
+  ["231","当ホテルにご宿泊いただいたお客様から<span class='hl'>頂戴した</span>ご意見を掲載しております。","谦语 (頂戴する)","承蒙赐予/收到 (もらう)","本页面刊登了从住客那里收到的意见。","貴重なご意見を<span class='hl'>頂戴し</span>、誠にありがとうございます。","承蒙您提供宝贵意见，万分感谢。"],
+  ["232.1","お忙しい毎日をお過ごしのことと<span class='hl'>存じますが</span>、お変わりありませんか。(19-12)","谦语 (存ずる)","知道/觉得 (知る/思う)","想必您每天都非常忙碌，近况可好？","ご不便をおかけしていること、深く<span class='hl'>存じております</span>。","深知给您带来了诸多不便，深表歉意。"],
+  ["232.2","お忙しいとは<span class='hl'>存じますが</span>、ご確認いただければ幸いです。(22-12)","谦语 (存ずる)","知道/觉得 (知る/思う)","深知您很忙，但如能确认资料，不胜感激。","",""],
+  ["233","田中さんのことをよく<span class='hl'>存じ上げています</span> (15-12)","谦语 (存じ上げる)","认识/知道某人 (知る)","我非常了解田中先生。","山田先生のことはかねてより<span class='hl'>存じ上げております</span>。","山田先生，我久仰大名了。"],
+  ["234","私個人<span class='hl'>といたしましては</span>その必要性を感じております。(23-12)","谦语 (いたす)","作为... (从我的立场)","就我个人而言，确实感受到了其必要性。","弊社<span class='hl'>といたしましては</span>、早急な対応が必要と判断しております。","就本公司而言，我们判断有必要尽快采取应对措施。"],
+  ["235","私はTシャツ<span class='hl'>に</span>ジーンズといったカジュアルな格好が好きだ。(18-12)","助词 に (累加)","加上 / 以及","我喜欢T恤配牛仔裤这种休闲打扮。","サンドウィッチ<span class='hl'>に</span>コーヒーといった軽い朝食で十分だ。","三明治配咖啡这样的轻食早餐就够了。"],
+  ["236","努力して夢を叶えた弟のことを兄として<span class='hl'>誇りに</span>思う。(23-7)","助词 に (副词化)","感到... / 觉得...","作为哥哥，我为通过努力实现梦想的弟弟感到自豪。","彼女の成長を<span class='hl'>頼もしく</span>思う。","我觉得她的成长令人欣慰。"],
+  ["237","景気は回復していると言われるが、<span class='hl'>私には</span>一時的な現象のように思われる。(13-12)","助词 に (被动主体)","在我看来 / 我觉得","虽说景气在复苏，但在我看来这像是一时的现象。","この絵は<span class='hl'>私には</span>何を描いているのか全くわからない。","这幅画，在我看来完全不知道画的是什么。"],
+  ["238","5年前に植えた校庭の桜が、今年初めて花を<span class='hl'>咲かせた</span> (17-12)","助词 を (使役主体)","让...开了 (盼望已久)","5年前种在校园里的樱花，今年终于开花了。","子供が初めて笑顔<span class='hl'>を見せた</span>瞬間、涙が出た。","孩子第一次展露笑颜的瞬间，泪水夺眶而出。"],
+  ["239","絶対に、夢を夢で<span class='hl'>終わらせない</span>。","助词 を (使役否定)","不让...结束","绝对不会让梦想仅仅以梦想的形式结束。","この伝統を廃れ<span class='hl'>させない</span>よう、後世に伝えていきたい。","为了不让这份传统衰落，想将其传承给后世。"],
+  ["240","シェフは20代だが、著名な料理評論家<span class='hl'>をも満足させる</span>腕の持ち主だ。(22-12)","助词 を (使役对象)","使/让... (满意等)","那位厨师虽才20多岁，却拥有甚至能让著名评论家满意的厨艺。","彼の演説は聴衆<span class='hl'>をも感動させた</span>。","他的演讲连听众也为之动容。"],
+  ["241","出張の帰りに空港で、家族へのおみやげ<span class='hl'>にと</span>、紅茶クッキーを買った。(15-7)","省略 (と思っている)","作为... (心想/打算)","出差回来在机场买了红茶饼干，心想作为送给家人的特产。","近所へのご挨拶<span class='hl'>にと</span>、和菓子を持って行った。","心想作为拜访邻居的伴手礼，带了和菓子过去。"],
+  ["242","この鍋は、いため物に、揚げ物<span class='hl'>にと</span>何にでも使えて便利です。","省略 (に使う)","用于...及...","这个锅无论用来炒菜还是炸东西，什么都能用，非常方便。","",""],
+  ["243","大人の観賞にたえるようなアニメ映画<span class='hl'>をと考えて</span>作った作品だと語った。(15-12)","省略 (を作ろう)","心想(要制作)...","导演说这是以制作一部经得起成年人观赏的动画为目标而创作的。","",""],
+  ["244","かつては少子化で存続は難しい<span class='hl'>のでは</span>という危機感があった。(17-12)","省略 (ないか)","难道不是...吗","曾经由于少子化，大家都有过一种「难道无法存续下去了吗」的危机感。","このままでは赤字になる<span class='hl'>のでは</span>という不安が広がった。","「照这样下去会不会亏损？」这样的不安情绪蔓延开来。"],
+  ["245","これだけたくさんあれば、<span class='hl'>当分</span>お米は買わなくて済みそうだね。(14-12)","副词 (当分)","暂时 / 一段时间","有这么多的话，暂时应该不用买米了呢。","手術後は<span class='hl'>当分</span>の間、安静にしてください。","手术后请暂时好好静养。"],
+  ["246","手続きも審査も終わり、あとは出発を<span class='hl'>待つばかり</span>となった。(17-7)","副词 (ばかり)","只等... (动作准备就绪)","手续和审查都完了，剩下的就只等出发了。","準備は全て整い、後は本番を<span class='hl'>待つばかり</span>だ。","准备工作全部就绪，只待正式登场了。"],
+  ["247","森さんのことなど何とも思っていなかった。<span class='hl'>それが</span>最近、意識するようになってしまった。(20-12)","副词 (それが)","但是 / 可是 (出乎意料)","以前对森先生毫无感觉。可最近不知为何竟开始在意起他来了。","苦手だったはずの数学が、<span class='hl'>それが</span>今では一番得意な科目になっている。","本来最不擅长的数学，可如今却成了最拿手的科目。"],
+  ["248","<span class='hl'>もっとも</span>、それは去年企画チームのリーダーになって<span class='hl'>始めて</span>気づいたことですが。(16-12)","副词 (もっとも)","不过 (对前项补充转折)","不过，那是去年成为企划团队负责人之后才第一次意识到的。","彼は確かに優秀だ。<span class='hl'>もっとも</span>、経験が少ない点は否めないが。","他确实很优秀，不过经验不足这点也是不可否认的。"],
+  ["249","安くない値段で買ったことは<span class='hl'>まず</span>間違いない。","副词 (まず)","大概 / 多半 (推测肯定)","以不菲的价格购入，这多半是错不了的。","これだけの証拠があれば、<span class='hl'>まず</span>有罪は間違いないだろう。","有这么多证据，多半是有罪的。"],
+  ["250","彼女以上に優れている作曲家は<span class='hl'>まず</span>いないだろう。(17-7)","副词 (まず)","基本(没有) / 大概","比她更出色的作曲家，大概是不存在的。","",""],
+  ["251","はっきりとは覚えていないが、この町には<span class='hl'>いつか</span>来たことがある。(22-12)","副词 (いつか)","曾经 / 以前不知何时","虽然记不清了，但我不知什么时候曾来过这个小镇。","<span class='hl'>いつか</span>は世界一周旅行をしてみたいと思っている。","我总想着某天要来一次环游世界之旅。"],
+  ["252","一人で行っても<span class='hl'>誰かしら</span>友達に会うので、誰かと行く必要もない。(2016-7)","副词 (誰かしら)","某些人 / 不知是谁","即使一个人去，也总会遇见某个熟人，所以没必要约人一起去。","会議に出ると<span class='hl'>誰かしら</span>知った顔に会う。","参加会议总会遇见某个认识的人。"],
+  ["253","譲れないという<span class='hl'>何かしらの</span>こだわりを持つことは誰だってあると思う。(19-12)","副词 (何かしら)","某种 / 某些 (不明确)","我想任何人都会有某种无法妥协的坚持。","彼女の態度には<span class='hl'>何かしら</span>気になるものがあった。","她的态度中有某种令人在意的东西。"]
+];
+
+
+/* ── Normalize parts 2-5 array items to unified object ── */
+function norm(item, partNum) {
+  if (typeof item === 'object' && !Array.isArray(item)) return item; // already object (part1)
+  // Array format: [id, sentence, usage, mean, translation, s2, t2]
+  return {
+    part: partNum,
+    id: item[0],
+    s: item[1],
+    t: item[4] || '',
+    s2: item[5] || '',
+    t2: item[6] || '',
+    pt: item[0],          // will show grammar point from usage field
+    usage: item[2] || '',
+    mean: item[3] || '',
+    nuance: '',
+    related: '',
+    cat: ''
+  };
+}
+
+/* Build unified ALL_DATA */
+const ALL_DATA = [
+  ...DATA1.map(d => norm(d, 1)),
+  ...DATA2.map(d => norm(d, 2)),
+  ...DATA3.map(d => norm(d, 3)),
+  ...DATA4.map(d => norm(d, 4)),
+  ...DATA5.map(d => norm(d, 5))
+];
+
+/* ══════════════════════════════════════════
+   SEARCH + FILTER + RENDER
+══════════════════════════════════════════ */
+
+/* Strip HTML tags for text search */
+function stripHtml(html) {
+  return html.replace(/<[^>]+>/g, '');
+}
+
+/* Highlight search matches */
+function hlSearch(text, q) {
+  if (!q) return text;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(escaped, 'gi'), m => `<span class="s-hl">${m}</span>`);
+}
+
+function hlSearchText(text, q) {
+  if (!q) return text;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(escaped, 'gi');
+  return text.replace(re, m => `<span class="s-hl">${m}</span>`);
+}
+
+/* Check if item matches search */
+function matchesSearch(item, q) {
+  if (!q) return true;
+  const ql = q.toLowerCase();
+  const searchTargets = [
+    stripHtml(item.s), item.t,
+    stripHtml(item.s2||''), item.t2||'',
+    item.pt||'', item.usage||'', item.mean||'',
+    item.nuance||'', item.related||'',
+    String(item.id)
+  ];
+  return searchTargets.some(t => t.toLowerCase().includes(ql));
+}
+
+function getFilteredData() {
+  let source = ALL_DATA;
+  
+  // Part filter
+  if (currentPart > 0) {
+    source = source.filter(d => d.part === currentPart);
+  }
+  
+  // Star/tri filter
+  if (starFilterOn && triFilterOn) {
+    source = source.filter(d => starred.has(d.id) || triad.has(d.id));
+  } else if (starFilterOn) {
+    source = source.filter(d => starred.has(d.id));
+  } else if (triFilterOn) {
+    source = source.filter(d => triad.has(d.id));
+  }
+  
+  // Search filter
+  if (searchQuery) {
+    source = source.filter(d => matchesSearch(d, searchQuery));
+  }
+  
+  return source;
+}
+
+function buildTable() {
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+  const source = getFilteredData();
+  const start = currentPage * pageSize;
+  const end = Math.min(start + pageSize, source.length);
+  const totalPages = Math.max(1, Math.ceil(source.length / pageSize));
+  
+  document.getElementById('pageInfo').textContent = `${currentPage+1} / ${totalPages}`;
+  document.getElementById('totalInfo').textContent = `共 ${source.length} 条`;
+  document.getElementById('prevBtn').disabled = currentPage === 0;
+  document.getElementById('nextBtn').disabled = end >= source.length;
+
+  if (source.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" class="no-results">${
+      searchQuery ? `未找到包含「${searchQuery}」的条目` : '暂无符合条件的条目'
+    }</td></tr>`;
+    return;
+  }
+
+  const q = searchQuery;
+
+  source.slice(start, end).forEach(item => {
+    const isStar = starred.has(item.id);
+    const isTri  = triad.has(item.id);
+    const part   = item.part;
+
+    const tr = document.createElement('tr');
+    if (isStar) tr.classList.add('is-starred');
+    if (isTri)  tr.classList.add('is-triad');
+
+    /* — Mark cell (★ + △) — */
+    const tdMark = document.createElement('td');
+    tdMark.className = 'mark-cell';
+    tdMark.innerHTML = `
+      <button class="star-btn${isStar?' starred':''}" title="星标">${isStar?'★':'☆'}</button>
+      <button class="tri-btn${isTri?' triad':''}" title="三角标记">${isTri?'▲':'△'}</button>
+    `;
+    const starBtn = tdMark.querySelector('.star-btn');
+    const triBtn  = tdMark.querySelector('.tri-btn');
+    (function(id, row, sb, tb) {
+      sb.onclick = () => {
+        if (starred.has(id)) { starred.delete(id); sb.textContent='☆'; sb.classList.remove('starred'); row.classList.remove('is-starred'); }
+        else { starred.add(id); sb.textContent='★'; sb.classList.add('starred'); row.classList.add('is-starred'); }
+        saveStars();
+        if (starFilterOn) { currentPage=0; buildTable(); }
+      };
+      tb.onclick = () => {
+        if (triad.has(id)) { triad.delete(id); tb.textContent='△'; tb.classList.remove('triad'); row.classList.remove('is-triad'); }
+        else { triad.add(id); tb.textContent='▲'; tb.classList.add('triad'); row.classList.add('is-triad'); }
+        saveTris();
+        if (triFilterOn) { currentPage=0; buildTable(); }
+      };
+    })(item.id, tr, starBtn, triBtn);
+    tr.appendChild(tdMark);
+
+    /* — ID cell — */
+    const tdId = document.createElement('td');
+    tdId.className = 'id-cell';
+    const partBadge = `<span class="part-badge">P${part}</span>`;
+    const idText = q ? hlSearchText(String(item.id), q) : String(item.id);
+    tdId.innerHTML = `<div>${idText}</div>${partBadge}`;
+    tr.appendChild(tdId);
+
+    /* — Sentence cell — */
+    const tdWord = document.createElement('td');
+    tdWord.className = 'word-cell';
+    let sentenceHtml = item.s;
+    let transHtml    = item.t;
+    let s2Html       = item.s2 || '';
+    let t2Html       = item.t2 || '';
+    if (q) {
+      sentenceHtml = hlSearchText(sentenceHtml, q);
+      transHtml    = hlSearchText(transHtml, q);
+      s2Html       = hlSearchText(s2Html, q);
+    }
+    const ex2block = s2Html ? `
+      <div class="ex2-wrap">
+        <div class="ex2-label">◆ N1 追加例句</div>
+        <div class="ex2-jp">${s2Html}</div>
+        <div class="ex2-zh">${t2Html}</div>
+      </div>` : '';
+    tdWord.innerHTML = `
+      <div class="word-jp">${sentenceHtml}</div>
+      <div class="trans-box"><div class="trans-zh">${transHtml}</div></div>
+      ${ex2block}
+    `;
+    tr.appendChild(tdWord);
+
+    /* — Answer/Grammar cell — */
+    const tdAns = document.createElement('td');
+    tdAns.className = 'ans-cell';
+
+    let panelHtml = '';
+    if (part === 1 && item.cat) {
+      // Rich panel (Part 1)
+      let usageH = q ? hlSearchText(item.usage||'', q) : (item.usage||'');
+      let meanH  = q ? hlSearchText(item.mean||'', q) : (item.mean||'');
+      panelHtml = `
+        <div class="gp cat-${item.cat}">
+          <div class="gp-head">
+            <span class="gp-name">${item.pt||''}</span>
+            <span class="gp-badge">${CAT_LABEL[item.cat]||''}</span>
+          </div>
+          <div class="gp-body">
+            <div class="gp-row usage-row"><span class="gp-lbl">接続</span><span class="gp-val">${usageH}</span></div>
+            <div class="gp-row mean-row"><span class="gp-lbl">含义</span><span class="gp-val">${meanH}</span></div>
+            ${item.nuance ? `<div class="gp-row nuance-row"><span class="gp-lbl">语感</span><span class="gp-val">${item.nuance}</span></div>`:''}
+            ${item.related ? `<div class="gp-row related-row"><span class="gp-lbl">近似</span><span class="gp-val">${item.related}</span></div>`:''}
+          </div>
+        </div>`;
+    } else {
+      // Simple panel (Parts 2-5)
+      let usageH = q ? hlSearchText(item.usage||'', q) : (item.usage||'');
+      let meanH  = q ? hlSearchText(item.mean||'', q) : (item.mean||'');
+      panelHtml = `
+        <div class="sp">
+          <div class="sp-head">${item.usage || item.pt || ''}</div>
+          <div class="sp-body">
+            ${item.usage ? `<div class="sp-row"><span class="sp-lbl">接続</span><span class="sp-usage">${usageH}</span></div>`:''}
+            ${item.mean ? `<div class="sp-row sp-mean"><span class="sp-lbl">含义</span><span class="sp-val">${meanH}</span></div>`:''}
+          </div>
+        </div>`;
+    }
+
+    tdAns.innerHTML = `
+      <button class="reveal-btn"><span>▶</span> 显示答案</button>
+      <div class="answer-box">${panelHtml}</div>
+    `;
+
+    const revBtn  = tdAns.querySelector('.reveal-btn');
+    const ansBox  = tdAns.querySelector('.answer-box');
+    const transBox= tdWord.querySelector('.trans-box');
+    const ex2     = tdWord.querySelector('.ex2-wrap');
+    revBtn.onclick = () => {
+      const isVis = ansBox.classList.toggle('vis');
+      transBox.classList.toggle('vis', isVis);
+      if (ex2) ex2.classList.toggle('vis', isVis);
+      revBtn.classList.toggle('open', isVis);
+      revBtn.innerHTML = `<span>${isVis?'▼':'▶'}</span> ${isVis?'隐藏':'显示答案'}`;
+    };
+
+    tr.appendChild(tdAns);
+    tbody.appendChild(tr);
+  });
+}
+
+function changePage(step) {
+  currentPage += step;
+  buildTable();
+  window.scrollTo(0, 0);
+}
+
+/* ══ Search ══ */
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const searchHint  = document.getElementById('searchHint');
+let searchTimer;
+
+searchInput.addEventListener('input', function() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = this.value.trim();
+    searchClear.classList.toggle('vis', searchQuery.length > 0);
+    const count = searchQuery ? getFilteredData().length : null;
+    searchHint.textContent = searchQuery ? `${count} 条` : '';
+    currentPage = 0;
+    buildTable();
+  }, 180);
+});
+
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQuery = '';
+  searchClear.classList.remove('vis');
+  searchHint.textContent = '';
+  currentPage = 0;
+  buildTable();
+  searchInput.focus();
+});
+
+/* ══ Part tabs ══ */
+document.querySelectorAll('.part-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.part-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    currentPart = parseInt(this.dataset.part);
+    currentPage = 0;
+    buildTable();
+  });
+});
+
+/* ══ Filter buttons ══ */
+document.getElementById('revealAllBtn').onclick = () => {
+  document.querySelectorAll('.answer-box,.trans-box,.ex2-wrap').forEach(el=>el.classList.add('vis'));
+  document.querySelectorAll('.reveal-btn').forEach(btn=>{btn.classList.add('open');btn.innerHTML='<span>▼</span> 隐藏';});
+};
+document.getElementById('hideAllBtn').onclick = () => {
+  document.querySelectorAll('.answer-box,.trans-box,.ex2-wrap').forEach(el=>el.classList.remove('vis'));
+  document.querySelectorAll('.reveal-btn').forEach(btn=>{btn.classList.remove('open');btn.innerHTML='<span>▶</span> 显示答案';});
+};
+document.getElementById('starFilterBtn').onclick = function() {
+  starFilterOn = !starFilterOn;
+  this.classList.toggle('active-star', starFilterOn);
+  this.textContent = starFilterOn ? '★ 全部显示' : '☆ 仅显示星标';
+  currentPage = 0;
+  buildTable();
+};
+document.getElementById('triFilterBtn').onclick = function() {
+  triFilterOn = !triFilterOn;
+  this.classList.toggle('active-tri', triFilterOn);
+  this.textContent = triFilterOn ? '▲ 全部显示' : '△ 仅显示三角';
+  currentPage = 0;
+  buildTable();
+};
+
+/* ══ Init ══ */
+updateCounts();
+buildTable();
+</script>
+</body>
+</html>
